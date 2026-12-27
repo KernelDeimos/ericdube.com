@@ -1,0 +1,58 @@
+.heading {
+  font-size: 2rem;
+  margin: 0 0 1.5rem;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--site-card-padding, 1.25rem);
+  color: inherit;
+  text-decoration: none;
+  background: var(--site-card-bg, var(--site-surface));
+  border: var(--site-card-border-width, 1px) solid
+    var(--site-card-border-color, var(--site-card-border));
+  border-radius: var(--site-card-radius, 0.75rem);
+  transition: border-color 0.15s;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--color-mustard);
+}
+
+.kind {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--site-foreground-muted);
+}
+
+.name {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.description {
+  margin: 0;
+  color: var(--site-foreground-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.link {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-teal);
+}

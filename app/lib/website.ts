@@ -3,6 +3,7 @@
 // brand, so adding a brand is a Sanity document rather than a deploy.
 
 import { client } from '~/sanity/client';
+import { projectsFor } from '~/data/projects';
 import { PREHEND_ENABLED } from './product';
 
 export type SiteTab =
@@ -10,6 +11,7 @@ export type SiteTab =
   | 'about'
   | 'ai-workflow'
   | 'services'
+  | 'projects'
   | 'articles'
   | 'demos'
   | 'artifacts'
@@ -380,6 +382,7 @@ export const TAB_META: Record<SiteTab, { label: string; path: string }> = {
   about: { label: 'About', path: '/about' },
   'ai-workflow': { label: 'AI Workflow', path: '/ai-workflow' },
   services: { label: 'Services', path: '/services' },
+  projects: { label: 'Projects', path: '/projects' },
   articles: { label: 'Articles', path: '/articles' },
   demos: { label: 'Demos', path: '/demos' },
   artifacts: { label: 'Artifacts', path: '/artifacts' },
@@ -633,18 +636,28 @@ function releasable(tabs: SiteTab[]): SiteTab[] {
 }
 
 /**
+ * The Projects tab follows the list in app/data/projects.ts rather than the
+ * brand's Sanity tabs: a brand with projects gets it last in the nav, and one
+ * without never does.
+ */
+function withProjects(website: Website, tabs: SiteTab[]): SiteTab[] {
+  const rest = tabs.filter((tab) => tab !== 'projects');
+  return projectsFor(website).length > 0 ? [...rest, 'projects'] : rest;
+}
+
+/**
  * Which routes this brand may serve. A brand that has not curated a list keeps
  * every route reachable — "unlinked but visitable" stays possible, and only an
  * explicit curation makes a section 404. Flagged-off sections are removed
  * regardless, so an unreleased product 404s even where its tab is listed.
  */
 export function enabledTabs(website: Website): SiteTab[] {
-  return releasable(curatedTabs(website) ?? ALL_TABS);
+  return withProjects(website, releasable(curatedTabs(website) ?? ALL_TABS));
 }
 
 /** Which links the header shows — not the same set as what is reachable. */
 export function navTabs(website: Website): SiteTab[] {
-  return releasable(curatedTabs(website) ?? DEFAULT_NAV_TABS);
+  return withProjects(website, releasable(curatedTabs(website) ?? DEFAULT_NAV_TABS));
 }
 
 export function isTabEnabled(website: Website, tab: SiteTab): boolean {
