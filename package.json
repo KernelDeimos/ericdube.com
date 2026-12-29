@@ -15,11 +15,13 @@
     "@sanity/client": "^7.22.1",
     "@sanity/image-url": "^2.1.1",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/three": "^0.185.4",
     "fengari-web": "^0.1.4",
     "isbot": "^5.1.36",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
-    "react-router": "7.16.0"
+    "react-router": "7.16.0",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@react-router/dev": "7.16.0",
