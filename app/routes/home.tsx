@@ -1,9 +1,11 @@
-import { useLoaderData } from 'react-router';
+import { useLoaderData, Link } from 'react-router';
 import type { Route } from './+types/home';
 import Container from '../components/Container';
 import { client } from '~/sanity/client';
 import { resolveWebsite, requireTab, siteTitleFrom } from '~/lib/website';
 import { seoMeta } from '~/lib/seo';
+import { webDemos } from '~/data/demos';
+import { DemoCard, demoGridStyle } from '~/components/DemoCard';
 import {
   HomeSections,
   needsPortfolioData,
@@ -65,7 +67,10 @@ export async function loader({ request }: { request: Request }) {
     };
   }
 
-  return { sections, portfolio, tagline: website.tagline };
+  // Flagship-only, like /pages: the web demos are surfaced on the home page by
+  // a code rule rather than a Sanity section, so no brand but the default one
+  // picks them up.
+  return { sections, portfolio, tagline: website.tagline, isFlagship: Boolean(website.isDefault) };
 }
 
 export function meta({ matches, location }: Route.MetaArgs) {
@@ -74,7 +79,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 }
 
 export default function Home() {
-  const { sections, portfolio, tagline } = useLoaderData<typeof loader>();
+  const { sections, portfolio, tagline, isFlagship } = useLoaderData<typeof loader>();
 
   // A brand that has authored nothing gets its own name and tagline and
   // nothing else. Bare is the correct default here: the alternative is showing
@@ -92,6 +97,29 @@ export default function Home() {
   return (
     <Container style={{ paddingTop: '1rem' }}>
       <HomeSections sections={sections} portfolio={portfolio} />
+      {isFlagship && (
+        <section style={{ marginTop: '3.5rem' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              justifyContent: 'space-between',
+              gap: '1rem',
+              marginBottom: '1.5rem',
+            }}
+          >
+            <h2 style={{ fontSize: '2rem', margin: 0 }}>Web Demos</h2>
+            <Link to="/demos" style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none' }}>
+              See all demos →
+            </Link>
+          </div>
+          <ul style={demoGridStyle}>
+            {webDemos.map((d) => (
+              <DemoCard key={d.file} demo={d} />
+            ))}
+          </ul>
+        </section>
+      )}
     </Container>
   );
 }
