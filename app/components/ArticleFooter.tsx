@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { BrandProject } from '~/data/projects';
 import type { Page } from '~/data/pages';
 import styles from './ArticleFooter.module.css';
@@ -41,11 +42,11 @@ export default function ArticleFooter({
           <ul className={styles.grid}>
             {related.map((p) => (
               <li key={p.slug}>
-                <a className={styles.card} href={`/pages/${p.slug}`}>
+                <Link className={styles.card} to={`/pages/${p.slug}`}>
                   <h3 className={styles.name}>{p.title}</h3>
                   <p className={styles.desc}>{p.blurb}</p>
                   <span className={styles.cta}>Read →</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

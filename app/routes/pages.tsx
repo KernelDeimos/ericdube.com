@@ -1,4 +1,4 @@
-import { useLoaderData } from 'react-router';
+import { useLoaderData, Link } from 'react-router';
 import type { Route } from './+types/pages';
 import Container from '~/components/Container';
 import { PAGES } from '~/data/pages';
@@ -32,7 +32,7 @@ export default function Pages() {
       <ul className={styles.grid}>
         {pages.map((page) => (
           <li key={page.slug}>
-            <a className={styles.card} href={`/pages/${page.slug}`}>
+            <Link className={styles.card} to={`/pages/${page.slug}`}>
               <h2 className={styles.title}>{page.title}</h2>
               <p className={styles.date}>
                 {new Date(page.date).toLocaleDateString('en-CA', {
@@ -42,7 +42,7 @@ export default function Pages() {
                 })}
               </p>
               <p className={styles.blurb}>{page.blurb}</p>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
