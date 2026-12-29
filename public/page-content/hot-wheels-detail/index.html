@@ -124,11 +124,16 @@ fetch('data/cars.json',{cache:'no-cache'})
   .then(draw)
   .catch(e=>{console.error(e);$('chart').textContent='Could not load data/cars.json. Open this page through a local web server, and check that the file is valid JSON.'});
 }</script><script>
-/* host-embed: tell the parent /pages/:slug route how tall we are so it can size
-   the iframe (single scroll, footer sits directly below the article). */
+/* host-embed: report our CONTENT height to the parent /pages/:slug route so it
+   can size the iframe. Measure the body, not documentElement: documentElement
+   .scrollHeight is clamped to at least the iframe's own viewport height, so any
+   overshoot gets locked in and leaves blank space at the bottom. body.scrollHeight
+   tracks the real content and can shrink back. */
 (function(){
   if(window.top===window.self) return; // only when embedded
-  function post(){try{parent.postMessage({type:'ericdube-page-height',height:document.documentElement.scrollHeight},'*');}catch(e){}}
+  function h(){return Math.max(document.body.scrollHeight, document.body.offsetHeight);}
+  var last=0;
+  function post(){var v=h(); if(v!==last){last=v; try{parent.postMessage({type:'ericdube-page-height',height:v},'*');}catch(e){}}}
   addEventListener('load',post); addEventListener('resize',post);
   if(window.ResizeObserver) new ResizeObserver(post).observe(document.body);
   setTimeout(post,300); setTimeout(post,1200);
