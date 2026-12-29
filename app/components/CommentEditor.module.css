@@ -73,15 +73,42 @@
   font-size: 0.95rem;
 }
 
-/* CodeMirror fills the panel; keep a comfortable min height. */
+/* CodeMirror fills the panel; keep a comfortable min height. CM6's default
+   theme is light, but the site is dark — so blend the editor into the page
+   (transparent, inherited text) and give the line-number gutter a dark-purple
+   look instead of its default light grey. */
 .cm :global(.cm-editor) {
   min-height: 7.5rem;
+  background: transparent;
+  color: var(--site-foreground, #e2e8f0);
 }
 .cm :global(.cm-editor.cm-focused) {
   outline: none;
 }
 .cm :global(.cm-scroller) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.cm :global(.cm-content) {
+  caret-color: var(--site-foreground, #e2e8f0);
+}
+.cm :global(.cm-cursor) {
+  border-left-color: var(--site-foreground, #e2e8f0);
+}
+.cm :global(.cm-gutters) {
+  background: #241a33;
+  color: #a996d4;
+  border-right: 1px solid #3a2d52;
+}
+.cm :global(.cm-activeLineGutter) {
+  background: #332548;
+  color: #cbbdf0;
+}
+.cm :global(.cm-activeLine) {
+  background: rgba(139, 122, 196, 0.12);
+}
+.cm :global(.cm-selectionBackground),
+.cm :global(.cm-focused .cm-selectionBackground) {
+  background: rgba(139, 122, 196, 0.4) !important;
 }
 
 .preview {
