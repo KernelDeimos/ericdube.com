@@ -377,28 +377,19 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
       ctx.stroke();
     }
 
-    function drawPlow() {
+    // The tractor itself, at ground level. Drawn BEFORE the pile so the snow
+    // renders in front of it — it plows into the drift rather than floating over
+    // it.
+    function drawPlowBody() {
       const groundY = H;
-      const w = 54;
-      const x = plow.x;
-      ctx.save();
-      if (plow.carry > 0) {
-        const ahead = plow.dir > 0 ? x + w * 0.5 : x - w * 0.5;
-        ctx.beginPath();
-        ctx.moveTo(ahead, groundY);
-        ctx.quadraticCurveTo(ahead + plow.dir * 26, groundY - plow.carry, ahead + plow.dir * 52, groundY);
-        ctx.fillStyle = 'rgba(244, 248, 255, 0.95)';
-        ctx.fill();
-      }
-      // Ride on top of the snow surface rather than sitting buried at ground
-      // level: sample the pile at the blade and just ahead of it (the uncleared
-      // side) and sit the tractor on whichever is higher, so it climbs the heap
-      // it's pushing and rides down the cleared side behind it.
-      const surfaceY = groundY - Math.max(pileAt(x), pileAt(x + plow.dir * 14));
       // A bumpy ride: bob up and down and rock slightly while driving.
       const bob = Math.sin(plow.phase * 34) * 1.8 + (Math.random() - 0.5) * 1.3;
       const rock = Math.sin(plow.phase * 34) * 0.035;
-      ctx.translate(x, surfaceY - 6 + bob);
+      ctx.save();
+      // plow.x is the clearing boundary — the snow face. The blade is at the
+      // FRONT of the truck, so shift the body back by half its width, leaving
+      // the truck on the cleared ground with only its blade meeting the snow.
+      ctx.translate(plow.x - plow.dir * 18, groundY - 6 + bob);
       ctx.rotate(rock);
       // 🚜 faces left by default, so flip it to face the way it's travelling.
       if (plow.dir > 0) ctx.scale(-1, 1);
@@ -407,6 +398,19 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
       ctx.textBaseline = 'bottom';
       ctx.fillText('🚜', 0, 10);
       ctx.restore();
+    }
+
+    // The heap of snow mounded ahead of the blade — drawn after the pile.
+    function drawCarry() {
+      if (plow.carry <= 0) return;
+      const groundY = H;
+      const w = 54;
+      const ahead = plow.dir > 0 ? plow.x + w * 0.5 : plow.x - w * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(ahead, groundY);
+      ctx.quadraticCurveTo(ahead + plow.dir * 26, groundY - plow.carry, ahead + plow.dir * 52, groundY);
+      ctx.fillStyle = 'rgba(244, 248, 255, 0.95)';
+      ctx.fill();
     }
 
     let raf = 0;
@@ -445,7 +449,6 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
 
       if (cfg.accumulate) {
         slump();
-        drawPile();
         if (!plow.active && averagePile() > PILE_TRIGGER) {
           plow.active = true;
           plow.dir = Math.random() < 0.5 ? 1 : -1;
@@ -453,6 +456,8 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
           plow.carry = 0;
           plow.phase = 0;
         }
+        // Advance the plow and clear what it has passed, then draw the tractor
+        // BEHIND the pile (snow renders in front of it).
         if (plow.active) {
           plow.phase += dt;
           const speed = (W + 160) / 4.5; // slower, more deliberate sweep
@@ -466,7 +471,11 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
             }
           }
           plow.carry *= 0.985;
-          drawPlow();
+          drawPlowBody();
+        }
+        drawPile();
+        if (plow.active) {
+          drawCarry();
           if ((plow.dir > 0 && plow.x > W + 80) || (plow.dir < 0 && plow.x < -80)) {
             plow.active = false;
             plow.carry = 0;
