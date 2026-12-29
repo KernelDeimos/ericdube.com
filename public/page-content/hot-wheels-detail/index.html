@@ -6,7 +6,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#15110e);--ink:light-dark(#1b1512,#f6eee8);--mute:light-dark(#6a5d55,#b9aaa0);--line:light-dark(#e6dcd5,#3a302a);--track:#ff6a13;--blue:light-dark(#0b4fc4,#7db0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Saira,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,.yr{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
 .in{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
 header{padding:clamp(28px,4vw,48px) 0 0}
@@ -24,6 +24,7 @@ header{padding:clamp(28px,4vw,48px) 0 0}
 .car:focus-visible{outline:0}
 .cap{font-size:15px;margin:8px 0 0;color:var(--mute);max-width:none!important}
 section{padding:clamp(32px,5vw,64px) 0}
+section+section{padding-top:0}
 h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
 section>.in>p{max-width:68ch}
 ol{list-style:none;margin:36px 0 0;padding:0}
@@ -54,6 +55,7 @@ figure{margin:0}figcaption{margin-top:8px}
 .snip .tag.shown{background:#fff;color:#1b1512;border-color:#1b1512}
 .comments p{max-width:68ch;margin:0 0 40px}
 .comments .lead{margin-bottom:16px}
+.comments>p:last-child{margin-bottom:0}
 @media(max-width:680px){.intro{margin-bottom:36px}.examples{flex-direction:column}.examples figure{flex:none!important;width:100%}li,.real{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="in">
