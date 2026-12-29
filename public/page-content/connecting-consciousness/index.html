@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misinformation dataset</title>
+<meta name="claude:search" content="A filterable dataset of excerpts mined from a misinformation influencer's Facebook reels, grouped into categories: hilarious, dangerous, named sources, and cult vibes. Built by whisper transcription plus an AI triage pass.">
+<style>
+  :root{
+    --bg:#0a0e14; --panel:#0e141f; --ink:#d7e0ea; --muted:#7c8ba1; --line:#1c2635;
+    --accent:#5ef2c0; --hilarious:#ffd24a; --dangerous:#ff5a5a; --source:#5ad1ff; --cult:#d98aff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px; background-position:center top;
+  }
+  .wrap{max-width:980px; margin:0 auto; padding:34px 20px 64px}
+  .kicker{font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:0 0 10px}
+  h1{font-size:clamp(1.7rem,4vw,2.6rem); margin:0 0 14px; letter-spacing:-.01em}
+  .intro{max-width:68ch; color:var(--ink); margin:0 0 26px}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin:0 0 28px}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px}
+  .stat .num{font-family:var(--mono); font-size:1.8rem; font-weight:600; color:var(--accent)}
+  .stat .lbl{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin-top:2px}
+  .stat .num[data-cat=hilarious]{color:var(--hilarious)}
+  .stat .num[data-cat=dangerous]{color:var(--dangerous)}
+  .stat .num[data-cat=source]{color:var(--source)}
+  .stat .num[data-cat=cult]{color:var(--cult)}
+  .controls{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 20px; position:sticky; top:0; background:linear-gradient(var(--bg),var(--bg) 70%,transparent); padding:10px 0; z-index:2}
+  .chip{font-family:var(--mono); font-size:12.5px; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; transition:.15s}
+  .chip:hover{color:var(--ink); border-color:#2c3a4e}
+  .chip.on{color:var(--bg); background:var(--accent); border-color:var(--accent); font-weight:600}
+  .chip[data-cat=hilarious].on{background:var(--hilarious)}
+  .chip[data-cat=dangerous].on{background:var(--dangerous); color:#fff}
+  .chip[data-cat=source].on{background:var(--source)}
+  .chip[data-cat=cult].on{background:var(--cult)}
+  input[type=search]{flex:1; min-width:180px; font:14px var(--mono); color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px 12px}
+  input[type=search]::placeholder{color:var(--muted)}
+  .count{font-family:var(--mono); font-size:12px; color:var(--muted); margin:0 0 14px}
+  .row{background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--line); border-radius:8px; padding:14px 16px; margin:0 0 12px}
+  .row[data-cat=hilarious]{border-left-color:var(--hilarious)}
+  .row[data-cat=dangerous]{border-left-color:var(--dangerous)}
+  .row[data-cat=source]{border-left-color:var(--source)}
+  .row[data-cat=cult]{border-left-color:var(--cult)}
+  .meta{display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-bottom:8px}
+  .badge{text-transform:uppercase; letter-spacing:.06em; font-weight:600; padding:2px 7px; border-radius:4px; color:var(--bg)}
+  .badge.hilarious{background:var(--hilarious)} .badge.dangerous{background:var(--dangerous); color:#fff}
+  .badge.source{background:var(--source)} .badge.cult{background:var(--cult)}
+  .quote{margin:0; font-size:1.02rem; color:var(--ink)}
+  .why{margin:8px 0 0; color:var(--muted); font-size:.92rem}
+  .src{margin:8px 0 0; font-family:var(--mono); font-size:12px; color:var(--source)}
+  .reel-link{color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--line)}
+  .reel-link:hover{color:var(--accent)}
+  .note{margin-top:34px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; max-width:70ch}
+  .empty{color:var(--muted); font-family:var(--mono); padding:30px 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Dataset · automated analysis</p>
+  <h1>A misinformation dataset</h1>
+  <p class="intro">I found a page on Facebook called Connecting Consciousness and it seemed like this content creator is likely to spread misinformation. I decided to initiate an automated, AI-supported analysis of all of this creator's reels and identify excerpts that fit a set of pre-selected categories. Current categories are: hilarious, dangerous, named source, cult vibes.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">13</div><div class="lbl">Reels analysed</div></div>
+    <div class="stat"><div class="num">34</div><div class="lbl">Excerpts found</div></div>
+    <div class="stat"><div class="num" data-cat="hilarious">12</div><div class="lbl">Hilarious</div></div><div class="stat"><div class="num" data-cat="dangerous">5</div><div class="lbl">Dangerous</div></div><div class="stat"><div class="num" data-cat="source">10</div><div class="lbl">Named source</div></div><div class="stat"><div class="num" data-cat="cult">7</div><div class="lbl">Cult vibes</div></div>
+  </div>
+
+  <div class="controls">
+    <button class="chip on" data-cat="all">All</button>
+    <button class="chip" data-cat="hilarious" title="absurd claims stated as fact">Hilarious</button><button class="chip" data-cat="dangerous" title="could cause real harm if believed">Dangerous</button><button class="chip" data-cat="source" title="a specific, traceable source he cited">Named source</button><button class="chip" data-cat="cult" title="us-vs-them, secret knowledge, guru framing">Cult vibes</button>
+    <input type="search" id="q" placeholder="search excerpts…" autocomplete="off">
+  </div>
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+
+  <p class="note">Each reel's audio was transcribed automatically (OpenAI Whisper), then an AI triage pass flagged excerpts matching the categories above. These are <em>candidates</em> surfaced by a machine for human review — not verified judgements, and quotes come from an automatic transcript so wording may be imperfect. The point is to map the pattern, not to put words in anyone's mouth.</p>
+</main>
+
+<script type="application/json" id="data">{"rows": [{"reel": "1010940187978989", "cat": "source", "t": "11.44-15.12", "quote": "we saw the movie leave the world behind by the way", "why": "Names a specific film he treats as a precedent for the event.", "src": "Leave the World Behind (film)", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1010940187978989", "cat": "source", "t": "20.8-27.04", "quote": "faa says", "why": "Attributes the grounding to a named federal agency, which can be looked up.", "src": "FAA", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1010940187978989", "cat": "cult", "t": "53.52-57.28", "quote": "like the future they want for us right", "why": "Us-vs-them framing that implies a hidden group is planning against the audience.", "src": "", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1010940187978989", "cat": "dangerous", "t": "75.68-79.76", "quote": "the fridge is all shut down the blood bank problem", "why": "Unsupported claim of a blood bank shutdown from cyber events, which could spread panic about medical supplies.", "src": "", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1010940187978989", "cat": "cult", "t": "75.68-79.76", "quote": "if you know what i'm talking about", "why": "Insider-knowledge framing that assumes the audience already shares his hidden understanding.", "src": "", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1010940187978989", "cat": "cult", "t": "86.08-90.32", "quote": "they're up to no good basically you can research what happened to paraguay", "why": "Vague accusation against unnamed 'they' with an invitation to distrust the official account.", "src": "", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1010940187978989", "cat": "cult", "t": "90.32-94.0", "quote": "things are seemingly coming to a head", "why": "Apocalyptic framing that events are converging toward a climax only he is seeing.", "src": "", "url": "https://www.facebook.com/reel/1010940187978989"}, {"reel": "1018998374548713", "cat": "hilarious", "t": "47.46-57.92", "quote": "But when I searched on Google images, Chinese kitchens, I could not find one Chinese kitchen with a microwave in it.", "why": "Draws a national conclusion about kitchens from an image search, presented as evidence.", "src": "", "url": "https://www.facebook.com/reel/1018998374548713"}, {"reel": "1018998374548713", "cat": "hilarious", "t": "21.9-30.56", "quote": "And this is because in China, they believe that food has chi or life force energy.", "why": "Absurdly attributes China's low microwave use to a belief about food energy, stated as fact with no support.", "src": "", "url": "https://www.facebook.com/reel/1018998374548713"}, {"reel": "1028812753526522", "cat": "hilarious", "t": "0.0-4.76", "quote": "What if I told you your vehicle's tires are actually surveillance devices?", "why": "Absurd premise stated as fact: tires are not surveillance devices.", "src": "", "url": "https://www.facebook.com/reel/1028812753526522"}, {"reel": "1028812753526522", "cat": "cult", "t": "0.0-4.76", "quote": "What if I told you your vehicle's tires are actually surveillance devices?", "why": "'What if I told you' secret-reveal hook that positions him as the one who knows what's hidden.", "src": "", "url": "https://www.facebook.com/reel/1028812753526522"}, {"reel": "1038824565933624", "cat": "source", "t": "4.54-10.92", "quote": "The government of Canada just put on their own website, Cyber Security Awareness Preparations, something like that.", "why": "Names a specific government website and publication he is summarizing, which can be looked up.", "src": "Government of Canada website, cyber security awareness preparedness write-up", "url": "https://www.facebook.com/reel/1038824565933624"}, {"reel": "1038824565933624", "cat": "dangerous", "t": "48.72-52.4", "quote": "If the grid's down, I guess they're saying, well, one bank could go down.", "why": "Dismisses spreading money across banks as pointless, which discourages a real financial safeguard during emergencies.", "src": "", "url": "https://www.facebook.com/reel/1038824565933624"}, {"reel": "1038824565933624", "cat": "cult", "t": "90.72-101.62", "quote": "Except we know AI is fibbing in regards to many things, specific topics you can ask it,", "why": "Claims insider knowledge that AI is lying and parroting an 'official narrative', pitting his audience against official sources.", "src": "", "url": "https://www.facebook.com/reel/1038824565933624"}, {"reel": "1046499668463780", "cat": "source", "t": "13.32-22.42", "quote": "So for one, money is not the root of all evil, nor was that quoted from the Bible. The real quote is that the love of money is the root of all kinds of evil.", "why": "Names the Bible as the source of the quote he is correcting.", "src": "The Bible", "url": "https://www.facebook.com/reel/1046499668463780"}, {"reel": "1046499668463780", "cat": "source", "t": "82.24-88.42", "quote": "And then you have Job, 27, 16, which is, evil people may have piles of money and may store away mounds of clothing.", "why": "Names a specific book and verse (Job 27:16) that can be looked up.", "src": "Book of Job 27:16", "url": "https://www.facebook.com/reel/1046499668463780"}, {"reel": "1046499668463780", "cat": "dangerous", "t": "33.12-45.28", "quote": "whereas now most money is just digits on a screen, it's ones and zeros, and it's not really, like most money is not even real, it's just in the digital system, right? Like if you went to go, if everyone went to withdraw their money, there's not enough cash in circulation", "why": "Misleading claim that bank deposits are not real money and that cash shortfalls mean the money is fake, which could fuel distrust of banks or bad financial decisions.", "src": "", "url": "https://www.facebook.com/reel/1046499668463780"}, {"reel": "1046499668463780", "cat": "hilarious", "t": "89.22-94.5", "quote": "Clothing and, of course, money back then were the biggest determining factors of one's net worth.", "why": "Absurd, unsupported claim stated as fact that clothing was the main measure of net worth.", "src": "", "url": "https://www.facebook.com/reel/1046499668463780"}, {"reel": "1046846088227382", "cat": "hilarious", "t": "44.3-60.14", "quote": "they zoomed in to her eye, magnified it 1000 times and you can see the reflection of the moment Juan Diego opened the tilma at one 1000th of a millimeter.", "why": "Absurd eye-reflection magnification claim stated as fact; a well-known myth.", "src": "", "url": "https://www.facebook.com/reel/1046846088227382"}, {"reel": "1046846088227382", "cat": "source", "t": "13.3-24.02", "quote": "So the story goes, in 1531, Juan Diego spots a woman brighter than the sun on a hilltop near Mexico City.", "why": "Names Juan Diego, the eyewitness whose account the whole story rests on.", "src": "Juan Diego", "url": "https://www.facebook.com/reel/1046846088227382"}, {"reel": "1058702070477344", "cat": "dangerous", "t": "36.06-49.48", "quote": "Because if you know anything about dirty electricity, ... In electric cars, you're sitting on top of it.", "why": "Frames 'dirty electricity' as a health hazard from EV batteries, a debunked pseudoscience concept.", "src": "", "url": "https://www.facebook.com/reel/1058702070477344"}, {"reel": "1058702070477344", "cat": "hilarious", "t": "59.34-64.2", "quote": "which means guardrails do not work the same way because it has such a low center of gravity.", "why": "Absurd causal claim: a low center of gravity has nothing to do with how guardrails work.", "src": "", "url": "https://www.facebook.com/reel/1058702070477344"}, {"reel": "1058702070477344", "cat": "source", "t": "82.78-84.9", "quote": "I do think we should go back to Nikola Tesla's stuff, though", "why": "Names a specific, identifiable person (Nikola Tesla) as the upstream source.", "src": "Nikola Tesla", "url": "https://www.facebook.com/reel/1058702070477344"}, {"reel": "1059756480301905", "cat": "hilarious", "t": "73.44-78.0", "quote": "were there these creatures around at one point and now they're just myths", "why": "Presents mythical creatures (dragons, sea monsters) as things that really existed and were caught.", "src": "", "url": "https://www.facebook.com/reel/1059756480301905"}, {"reel": "1059756480301905", "cat": "hilarious", "t": "22.32-28.0", "quote": "we have another horse right nope it's a unicorn", "why": "Presents a unicorn as a real animal listed in a 400-year-old index of known animals.", "src": "", "url": "https://www.facebook.com/reel/1059756480301905"}, {"reel": "1059756480301905", "cat": "source", "t": "5.12-9.52", "quote": "marco polo was in china and said there were dragons", "why": "Names Marco Polo as the person who reported dragons, a specific person who can be looked up.", "src": "Marco Polo", "url": "https://www.facebook.com/reel/1059756480301905"}, {"reel": "1069557392617139", "cat": "hilarious", "t": "61.08-70.98", "quote": "Well, you have cat kinds, you have bear kinds, you have the equine kind. So, two original horse-like animals would eventually give you horses, zebras, donkeys. One group of bears will give you grizzly bears, polar bears, black bears.", "why": "States as fact that a single original pair of animals diversified into modern species, which is absurd.", "src": "", "url": "https://www.facebook.com/reel/1069557392617139"}, {"reel": "1069557392617139", "cat": "source", "t": "21.22-32.66", "quote": "Well, no big deal here, but in Genesis 8, 4, and the Ark rested in the seventh month on the 17th day of the month upon the mountains of Ararat.", "why": "Cites a specific Bible passage that can be looked up.", "src": "Genesis 8:4 (Bible)", "url": "https://www.facebook.com/reel/1069557392617139"}, {"reel": "1080766014689563", "cat": "source", "t": "41.04-46.56", "quote": "rudolph diesel who invented figured out the diesel engine had an idea of the engine running on peanut oil", "why": "Names Rudolf Diesel as the originator of the peanut-oil idea, a specific person who can be looked up.", "src": "Rudolf Diesel", "url": "https://www.facebook.com/reel/1080766014689563"}, {"reel": "1084384054327987", "cat": "cult", "t": "12.1-21.1", "quote": "But what if there was some information that if people knew about these companies, and specifically the clothing industry, would put them out of business practically overnight? Behold fast fashion. They might not want you knowing this", "why": "Secret-knowledge framing: claims hidden information the industry doesn't want the audience to know.", "src": "", "url": "https://www.facebook.com/reel/1084384054327987"}, {"reel": "1084384054327987", "cat": "hilarious", "t": "28.46-32.4", "quote": "the most popular fabrics are not actually fabrics at all, they're plastics.", "why": "Absurd factual claim: polyester, acrylic, and nylon are fabrics, just synthetic ones.", "src": "", "url": "https://www.facebook.com/reel/1084384054327987"}, {"reel": "1084384054327987", "cat": "hilarious", "t": "17.18-24.52", "quote": "there is over six generations worth of clothing in the world right now. Meaning if they stopped, we wouldn't have to make clothing for six generations.", "why": "Stated as fact with no support; the reasoning that halting production would cover six generations is absurd.", "src": "", "url": "https://www.facebook.com/reel/1084384054327987"}, {"reel": "1084384054327987", "cat": "dangerous", "t": "41.3-46.16", "quote": "It turns out active wear is especially concerning because when you sweat with these plastics on your skin, you can put two and two together as to what happens.", "why": "Implies synthetic activewear harms skin when sweated in, without evidence, which could make people distrust clothing.", "src": "", "url": "https://www.facebook.com/reel/1084384054327987"}, {"reel": "1084384054327987", "cat": "hilarious", "t": "81.78-86.06", "quote": "which is also said to, but not confirmed officially, boost your vibrational frequency.", "why": "Absurd, unsupported claim that natural fibers boost vibrational frequency, hedged but still presented.", "src": "", "url": "https://www.facebook.com/reel/1084384054327987"}], "categories": [{"key": "hilarious", "label": "Hilarious", "blurb": "absurd claims stated as fact"}, {"key": "dangerous", "label": "Dangerous", "blurb": "could cause real harm if believed"}, {"key": "source", "label": "Named source", "blurb": "a specific, traceable source he cited"}, {"key": "cult", "label": "Cult vibes", "blurb": "us-vs-them, secret knowledge, guru framing"}]}</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  var rows = DATA.rows, list = document.getElementById('list'), count = document.getElementById('count');
+  var active = 'all', q = '';
+  function esc(s){var d=document.createElement('div'); d.textContent=s; return d.innerHTML;}
+  function render(){
+    var ql = q.trim().toLowerCase();
+    var shown = rows.filter(function(r){
+      if(active!=='all' && r.cat!==active) return false;
+      if(ql && (r.quote+' '+r.why+' '+r.src).toLowerCase().indexOf(ql)<0) return false;
+      return true;
+    });
+    count.textContent = shown.length + ' / ' + rows.length + ' excerpts';
+    if(!shown.length){ list.innerHTML = '<div class="empty">No matching excerpts.</div>'; post(); return; }
+    list.innerHTML = shown.map(function(r){
+      var src = r.src ? '<p class="src">source: '+esc(r.src)+'</p>' : '';
+      var link = r.url ? '<a class="reel-link" href="'+r.url+'" target="_blank" rel="noopener noreferrer">reel ↗</a>' : '';
+      return '<div class="row" data-cat="'+r.cat+'">'
+        + '<div class="meta"><span class="badge '+r.cat+'">'+r.cat+'</span>'
+        + (r.t?'<span>'+esc(r.t)+'s</span>':'') + link + '</div>'
+        + '<blockquote class="quote">“'+esc(r.quote)+'”</blockquote>'
+        + (r.why?'<p class="why">'+esc(r.why)+'</p>':'') + src + '</div>';
+    }).join('');
+    post();
+  }
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on'); active = b.getAttribute('data-cat'); render();
+    });
+  });
+  document.getElementById('q').addEventListener('input', function(e){ q = e.target.value; render(); });
+  // Report height to the /pages iframe host.
+  var last=0;
+  function post(){var h=Math.max(document.body.scrollHeight, document.body.offsetHeight); if(h!==last){last=h; try{parent.postMessage({type:'ericdube-page-height',height:h},'*');}catch(e){}}}
+  addEventListener('load',post); addEventListener('resize',post);
+  if(window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  render();
+})();
+</script>
+</body>
+</html>

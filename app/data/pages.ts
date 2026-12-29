@@ -34,6 +34,15 @@ export type Page = {
 
 export const PAGES: Page[] = [
   {
+    slug: 'connecting-consciousness',
+    title: 'Connecting Consciousness: a misinformation dataset',
+    blurb:
+      'An automated, AI-supported pass over every reel from a misinformation page — each one transcribed, then triaged into categories you can filter and search.',
+    date: '2026-12-29',
+    tags: ['data', 'misinformation', 'analysis'],
+    contentPath: '/page-content/connecting-consciousness/',
+  },
+  {
     slug: 'behold-a-square',
     title: 'Behold a square',
     blurb: 'I saw this picture online a lot and finally decided that it should animate.',
