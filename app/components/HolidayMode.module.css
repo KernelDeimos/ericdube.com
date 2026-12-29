@@ -1,0 +1,100 @@
+/* Holiday mode — a festive layer for the flagship brand. Everything here sits
+   above the page content but never intercepts pointer events (except the
+   toggle), and everything stills itself for prefers-reduced-motion. */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* A string of lights swagged across the very top of the viewport. */
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  z-index: 61;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 clamp(8px, 4vw, 48px);
+  /* the wire */
+  background:
+    radial-gradient(120% 22px at 50% -6px, transparent 0, transparent 60%, transparent 100%);
+}
+
+.wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.bulb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 9px;
+  opacity: 0.92;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* Alternating bulb colours + staggered twinkle. */
+.bulb:nth-child(5n + 1) { background: #ff5a5a; box-shadow: 0 0 8px 2px #ff5a5a99; animation-delay: 0s; }
+.bulb:nth-child(5n + 2) { background: #ffd24a; box-shadow: 0 0 8px 2px #ffd24a99; animation-delay: .5s; }
+.bulb:nth-child(5n + 3) { background: #5ad1ff; box-shadow: 0 0 8px 2px #5ad1ff99; animation-delay: 1s; }
+.bulb:nth-child(5n + 4) { background: #6cff8e; box-shadow: 0 0 8px 2px #6cff8e99; animation-delay: 1.5s; }
+.bulb:nth-child(5n + 5) { background: #d98aff; box-shadow: 0 0 8px 2px #d98aff99; animation-delay: 2s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* The toggle — a small festive chip, the one interactive thing in the layer. */
+.toggle {
+  position: fixed;
+  top: 32px;
+  right: 14px;
+  z-index: 62;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--site-nav-foreground, #f3f3f3);
+  background: rgba(20, 20, 28, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.toggle:hover {
+  background: rgba(30, 30, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.toggleEmoji { font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; opacity: 0.92; }
+}

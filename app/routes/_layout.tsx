@@ -18,6 +18,21 @@ import {
   appearanceTokens,
 } from '~/lib/website';
 import StaticBanner from '~/components/StaticBanner';
+import HolidayMode from '~/components/HolidayMode';
+
+/**
+ * Holiday mode runs late November through the first week of January. The window
+ * is inclusive of both ends; month is 0-based (10 = November, 11 = December,
+ * 0 = January).
+ */
+function inHolidayWindow(now: Date): boolean {
+  const m = now.getMonth();
+  const d = now.getDate();
+  if (m === 11) return true; // all of December
+  if (m === 10 && d >= 24) return true; // Nov 24+
+  if (m === 0 && d <= 6) return true; // through Jan 6
+  return false;
+}
 
 /**
  * The edge blur and the header's clear middle.
@@ -60,8 +75,18 @@ export async function loader({ request }: { request: Request }) {
   // switched off is unreachable rather than merely unlinked — without each
   // route having to remember to check.
   requireTabForRequest(website, request);
+  // Holiday mode is a flagship-only flourish: on by date, with a ?holiday=on/off
+  // override for testing and sharing. The client component owns the persisted
+  // per-visitor toggle on top of this default.
+  const rawParam = new URL(request.url).searchParams.get('holiday');
+  const holidayParam = rawParam === 'on' ? 'on' : rawParam === 'off' ? 'off' : null;
+  const holiday = {
+    allowed: Boolean(website.isDefault),
+    defaultOn: inHolidayWindow(new Date()),
+    param: holidayParam as 'on' | 'off' | null,
+  };
   // Only what the chrome renders — see publicWebsite.
-  return { website: publicWebsite(website), tabs: navTabs(website) };
+  return { website: publicWebsite(website), tabs: navTabs(website), holiday };
 }
 
 const navLinkStyle = ({ isActive }: { isActive: boolean }) => ({
@@ -75,7 +100,7 @@ const navLinkStyle = ({ isActive }: { isActive: boolean }) => ({
 });
 
 export default function SiteLayout() {
-  const { website, tabs } = useLoaderData<typeof loader>();
+  const { website, tabs, holiday } = useLoaderData<typeof loader>();
   const { pathname } = useLocation();
   // Advance one animation per navigation, so clicking through the tabs
   // round-robins the banner. The starting point is randomised per page load so
@@ -287,6 +312,7 @@ export default function SiteLayout() {
         </Container>
       </div>
       <Outlet />
+      <HolidayMode allowed={holiday.allowed} defaultOn={holiday.defaultOn} param={holiday.param} />
     </>
   );
 }
