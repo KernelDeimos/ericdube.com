@@ -8,33 +8,82 @@ import styles from './HolidayMode.module.css';
  * the cursor.
  *
  * The whole thing sits in a fixed overlay above the page but with
- * pointer-events off (only the toggle is interactive), so it never blocks a
- * click or a scroll. It stills itself completely for anyone who prefers reduced
- * motion: just static string lights, no canvas, no sparkles, no plow.
+ * pointer-events off (only the toggle chip + its controls panel are
+ * interactive), so it never blocks a click or a scroll. It stills itself for
+ * anyone who prefers reduced motion: static string lights, no canvas.
  *
- * Scope + trigger are decided in the _layout loader (flagship only, on by date
- * with a ?holiday=on/off override); this component owns the client-side toggle,
- * persisted to localStorage.
+ * The 🎄 chip opens a small controls panel — a master on/off plus live sliders
+ * (snow amount, fall speed, wind) and toggles (snow pile & plow, cursor
+ * sparkles, string lights). Everything persists to localStorage.
+ *
+ * Scope + the seasonal default are decided in the _layout loader (flagship
+ * only, on by date with a ?holiday=on/off override).
  */
 
 const LIGHT_COUNT = 40;
 
+export type HolidaySettings = {
+  amount: number; // 0.3–2  flake density multiplier
+  speed: number; // 0.3–2.5 fall-speed multiplier
+  wind: number; // 0–2     drift/sway multiplier
+  accumulate: boolean; // snow piles up + plow
+  sparkles: boolean; // cursor sparkles
+  lights: boolean; // string lights
+};
+
+const DEFAULTS: HolidaySettings = {
+  amount: 1,
+  speed: 1,
+  wind: 1,
+  accumulate: true,
+  sparkles: true,
+  lights: true,
+};
+
 type Props = {
-  /** Flagship brand only — elsewhere this renders nothing at all. */
   allowed: boolean;
-  /** Whether the date window has holiday mode on by default. */
   defaultOn: boolean;
-  /** ?holiday= override from the URL: 'on' | 'off' | null. URL beats storage. */
   param: 'on' | 'off' | null;
 };
+
+function loadSettings(): HolidaySettings {
+  try {
+    const raw = localStorage.getItem('holiday-settings');
+    if (!raw) return DEFAULTS;
+    const parsed = JSON.parse(raw);
+    return {
+      amount: clamp(Number(parsed.amount), 0.3, 2, DEFAULTS.amount),
+      speed: clamp(Number(parsed.speed), 0.3, 2.5, DEFAULTS.speed),
+      wind: clamp(Number(parsed.wind), 0, 2, DEFAULTS.wind),
+      accumulate: parsed.accumulate !== false,
+      sparkles: parsed.sparkles !== false,
+      lights: parsed.lights !== false,
+    };
+  } catch {
+    return DEFAULTS;
+  }
+}
+
+function clamp(v: number, lo: number, hi: number, fallback: number) {
+  if (!Number.isFinite(v)) return fallback;
+  return Math.max(lo, Math.min(hi, v));
+}
 
 export default function HolidayMode({ allowed, defaultOn, param }: Props) {
   const [on, setOn] = useState(param === 'on' ? true : param === 'off' ? false : defaultOn);
   const [reduced, setReduced] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [settings, setSettings] = useState<HolidaySettings>(DEFAULTS);
 
-  // After mount: honour the URL param (persisting it), else a stored choice.
-  // Done in an effect so the server and first client render agree (no storage
-  // read during render), avoiding a hydration mismatch.
+  // Live settings handed to the canvas by ref, so slider changes apply without
+  // tearing down and rebuilding the animation.
+  const settingsRef = useRef(settings);
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
+
+  // After mount: honour URL param (persisting it) else stored on/off, and load
+  // persisted settings. Done in effects so SSR and first client render agree.
   useEffect(() => {
     if (!allowed) return;
     try {
@@ -45,8 +94,9 @@ export default function HolidayMode({ allowed, defaultOn, param }: Props) {
         if (stored === 'on' || stored === 'off') setOn(stored === 'on');
       }
     } catch {
-      /* storage may be unavailable (private mode) — fall back to the default */
+      /* storage unavailable — keep the default */
     }
+    setSettings(loadSettings());
   }, [allowed, param]);
 
   useEffect(() => {
@@ -57,41 +107,117 @@ export default function HolidayMode({ allowed, defaultOn, param }: Props) {
     return () => mq.removeEventListener('change', update);
   }, []);
 
+  // Close the panel on Escape or an outside click.
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const chipRef = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as Node;
+      if (panelRef.current?.contains(t) || chipRef.current?.contains(t)) return;
+      setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [open]);
+
   if (!allowed) return null;
-  // Show the whole layer (toggle included) only while it's seasonally relevant
-  // or the visitor has it on — no stray "Holiday mode off" chip in July. A
-  // visitor who turns it off mid-season still sees the toggle, because the date
-  // window keeps defaultOn true, so they can switch it back on.
+  // The whole layer appears only in-season or while explicitly on — no stray
+  // chip out of season.
   if (!on && !defaultOn) return null;
 
-  const toggle = () => {
-    setOn((v) => {
-      const next = !v;
-      try {
-        localStorage.setItem('holiday', next ? 'on' : 'off');
-      } catch {
-        /* ignore */
-      }
-      return next;
-    });
+  const persist = (next: HolidaySettings) => {
+    setSettings(next);
+    try {
+      localStorage.setItem('holiday-settings', JSON.stringify(next));
+    } catch {
+      /* ignore */
+    }
   };
+
+  const setOnPersist = (next: boolean) => {
+    setOn(next);
+    try {
+      localStorage.setItem('holiday', next ? 'on' : 'off');
+    } catch {
+      /* ignore */
+    }
+  };
+
+  const num = (key: 'amount' | 'speed' | 'wind') => (e: React.ChangeEvent<HTMLInputElement>) =>
+    persist({ ...settings, [key]: Number(e.target.value) });
+  const bool = (key: 'accumulate' | 'sparkles' | 'lights') => (e: React.ChangeEvent<HTMLInputElement>) =>
+    persist({ ...settings, [key]: e.target.checked });
 
   return (
     <>
       <button
         type="button"
+        ref={chipRef}
         className={styles.toggle}
-        onClick={toggle}
-        aria-pressed={on}
-        title={on ? 'Turn off holiday mode' : 'Turn on holiday mode'}
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        title="Holiday mode controls"
       >
         <span className={styles.toggleEmoji} aria-hidden="true">
           {on ? '🎄' : '❄️'}
         </span>
-        {on ? 'Holiday mode' : 'Holiday mode off'}
+        Holiday mode
       </button>
 
-      {on && (
+      {open && (
+        <div className={styles.panel} ref={panelRef} role="dialog" aria-label="Holiday mode controls">
+          <div className={styles.switchRow}>
+            <span className={styles.panelTitle}>Holiday mode</span>
+            <label className={styles.switch}>
+              <input type="checkbox" checked={on} onChange={(e) => setOnPersist(e.target.checked)} />
+              <span className={styles.slider} />
+            </label>
+          </div>
+
+          <div className={styles.controls} data-dim={!on}>
+            <label className={styles.rangeRow}>
+              <span>Snow amount</span>
+              <input type="range" min={0.3} max={2} step={0.1} value={settings.amount} onChange={num('amount')} />
+            </label>
+            <label className={styles.rangeRow}>
+              <span>Fall speed</span>
+              <input type="range" min={0.3} max={2.5} step={0.1} value={settings.speed} onChange={num('speed')} />
+            </label>
+            <label className={styles.rangeRow}>
+              <span>Wind</span>
+              <input type="range" min={0} max={2} step={0.1} value={settings.wind} onChange={num('wind')} />
+            </label>
+
+            <label className={styles.checkRow}>
+              <input type="checkbox" checked={settings.accumulate} onChange={bool('accumulate')} />
+              <span>Snow piles up (with plow 🚜)</span>
+            </label>
+            <label className={styles.checkRow}>
+              <input type="checkbox" checked={settings.sparkles} onChange={bool('sparkles')} />
+              <span>Cursor sparkles ✨</span>
+            </label>
+            <label className={styles.checkRow}>
+              <input type="checkbox" checked={settings.lights} onChange={bool('lights')} />
+              <span>String lights 🎇</span>
+            </label>
+          </div>
+
+          <button type="button" className={styles.reset} onClick={() => persist(DEFAULTS)}>
+            Reset to defaults
+          </button>
+        </div>
+      )}
+
+      {on && settings.lights && (
         <div className={styles.lights} aria-hidden="true">
           <span className={styles.wire} />
           {Array.from({ length: LIGHT_COUNT }, (_, i) => (
@@ -100,16 +226,16 @@ export default function HolidayMode({ allowed, defaultOn, param }: Props) {
         </div>
       )}
 
-      {on && !reduced && <SnowCanvas />}
+      {on && !reduced && <SnowCanvas settingsRef={settingsRef} />}
     </>
   );
 }
 
 /**
- * The animated layer. Mounted only when holiday mode is on and motion is
- * allowed, so there is nothing to tear down otherwise.
+ * The animated layer. Reads live settings from a ref so slider/toggle changes
+ * take effect without a remount.
  */
-function SnowCanvas() {
+function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<HolidaySettings> }) {
   const ref = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -121,7 +247,7 @@ function SnowCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let W = 0;
     let H = 0;
-    const COL = 8; // width of each accumulation column, in CSS px
+    const COL = 8;
     let cols = 0;
     let pile: Float32Array = new Float32Array(0);
 
@@ -130,22 +256,26 @@ function SnowCanvas() {
     let flakes: Flake[] = [];
     let sparks: Spark[] = [];
 
-    // Plow state: inactive until the pile gets too deep, then it sweeps across.
     const plow = { active: false, x: 0, dir: 1, carry: 0 };
-    const PILE_TRIGGER = 46; // average pile depth (px) that summons the plow
-    const PILE_MAX = 90; // a hard cap so a column never spikes
+    const PILE_TRIGGER = 46;
+    const PILE_MAX = 90;
 
     const rand = (a: number, b: number) => a + Math.random() * (b - a);
+    const S = () => settingsRef.current;
 
     function makeFlake(top: boolean): Flake {
       return {
         x: Math.random() * W,
         y: top ? -8 : Math.random() * H,
         r: rand(1, 3.2),
-        vy: rand(18, 46), // px/sec
+        vy: rand(18, 46),
         drift: rand(-14, 14),
         phase: Math.random() * Math.PI * 2,
       };
+    }
+
+    function baseWant() {
+      return Math.max(60, Math.min(220, Math.round((W * H) / 16000)));
     }
 
     function resize() {
@@ -158,14 +288,18 @@ function SnowCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const newCols = Math.ceil(W / COL) + 1;
       const next = new Float32Array(newCols);
-      // Preserve the existing pile across a resize where we can.
       for (let i = 0; i < newCols && i < pile.length; i++) next[i] = pile[i];
       pile = next;
       cols = newCols;
-      const target = Math.round((W * H) / 16000); // density ~ area
-      const want = Math.max(60, Math.min(220, target));
-      while (flakes.length < want) flakes.push(makeFlake(flakes.length > 0));
-      if (flakes.length > want) flakes.length = want;
+    }
+
+    function syncCount() {
+      const want = Math.round(baseWant() * S().amount);
+      if (flakes.length < want) {
+        while (flakes.length < want) flakes.push(makeFlake(flakes.length > 0));
+      } else if (flakes.length > want) {
+        flakes.length = want;
+      }
     }
 
     function pileAt(x: number) {
@@ -181,12 +315,22 @@ function SnowCanvas() {
     }
 
     function slump() {
-      // Gentle smoothing so the pile settles into drifts instead of spikes.
       for (let i = 0; i < cols; i++) {
         const l = i > 0 ? pile[i - 1] : pile[i];
         const r = i < cols - 1 ? pile[i + 1] : pile[i];
         pile[i] += ((l + r) / 2 - pile[i]) * 0.04;
       }
+    }
+
+    function meltPile() {
+      let any = false;
+      for (let i = 0; i < cols; i++) {
+        if (pile[i] > 0.1) {
+          pile[i] *= 0.96;
+          any = true;
+        } else pile[i] = 0;
+      }
+      return any;
     }
 
     function averagePile() {
@@ -198,21 +342,13 @@ function SnowCanvas() {
     function spawnSparks(x: number, y: number, n: number) {
       for (let k = 0; k < n; k++) {
         if (sparks.length > 160) break;
-        sparks.push({
-          x,
-          y,
-          vx: rand(-20, 20),
-          vy: rand(-30, 6),
-          life: 0,
-          max: rand(0.5, 1.1),
-          size: rand(1, 2.6),
-          hue: rand(38, 52), // warm gold
-        });
+        sparks.push({ x, y, vx: rand(-20, 20), vy: rand(-30, 6), life: 0, max: rand(0.5, 1.1), size: rand(1, 2.6), hue: rand(38, 52) });
       }
     }
 
     let lastPointer = 0;
     function onPointer(e: PointerEvent) {
+      if (!S().sparkles) return;
       const now = performance.now();
       if (now - lastPointer < 16) return;
       lastPointer = now;
@@ -223,16 +359,12 @@ function SnowCanvas() {
       ctx.beginPath();
       ctx.moveTo(0, H);
       ctx.lineTo(0, H - pile[0]);
-      for (let i = 1; i < cols; i++) {
-        const x = i * COL;
-        ctx.lineTo(x, H - pile[i]);
-      }
+      for (let i = 1; i < cols; i++) ctx.lineTo(i * COL, H - pile[i]);
       ctx.lineTo(W, H - pile[cols - 1]);
       ctx.lineTo(W, H);
       ctx.closePath();
       ctx.fillStyle = 'rgba(244, 248, 255, 0.92)';
       ctx.fill();
-      // soft top edge
       ctx.strokeStyle = 'rgba(255,255,255,0.5)';
       ctx.lineWidth = 1;
       ctx.stroke();
@@ -243,21 +375,14 @@ function SnowCanvas() {
       const w = 54;
       const x = plow.x;
       ctx.save();
-      // Snow being pushed ahead of the blade.
       if (plow.carry > 0) {
         const ahead = plow.dir > 0 ? x + w * 0.5 : x - w * 0.5;
         ctx.beginPath();
         ctx.moveTo(ahead, groundY);
-        ctx.quadraticCurveTo(
-          ahead + plow.dir * 26,
-          groundY - plow.carry,
-          ahead + plow.dir * 52,
-          groundY,
-        );
+        ctx.quadraticCurveTo(ahead + plow.dir * 26, groundY - plow.carry, ahead + plow.dir * 52, groundY);
         ctx.fillStyle = 'rgba(244, 248, 255, 0.95)';
         ctx.fill();
       }
-      // The plow itself — an emoji, flipped to face its travel direction.
       ctx.translate(x, groundY - 6);
       if (plow.dir < 0) ctx.scale(-1, 1);
       ctx.font = '40px serif';
@@ -269,22 +394,28 @@ function SnowCanvas() {
 
     let raf = 0;
     let last = performance.now();
+    let countTimer = 0;
     function frame(now: number) {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+      const cfg = S();
+      countTimer += dt;
+      if (countTimer > 0.25) {
+        countTimer = 0;
+        syncCount();
+      }
       ctx.clearRect(0, 0, W, H);
 
-      // Snow
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
       for (const f of flakes) {
         f.phase += dt * 1.3;
-        f.y += f.vy * dt;
-        f.x += (f.drift + Math.sin(f.phase) * 10) * dt;
+        f.y += f.vy * cfg.speed * dt;
+        f.x += (f.drift + Math.sin(f.phase) * 10) * cfg.wind * dt;
         if (f.x < -6) f.x = W + 6;
         else if (f.x > W + 6) f.x = -6;
-        const surface = H - pileAt(f.x);
+        const surface = cfg.accumulate ? H - pileAt(f.x) : H + 8;
         if (f.y >= surface) {
-          if (!plow.active) land(f.x);
+          if (cfg.accumulate && !plow.active) land(f.x);
           Object.assign(f, makeFlake(true));
           continue;
         }
@@ -295,37 +426,39 @@ function SnowCanvas() {
       }
       ctx.globalAlpha = 1;
 
-      slump();
-      drawPile();
-
-      // Plow logic
-      if (!plow.active && averagePile() > PILE_TRIGGER) {
-        plow.active = true;
-        plow.dir = Math.random() < 0.5 ? 1 : -1;
-        plow.x = plow.dir > 0 ? -60 : W + 60;
-        plow.carry = 0;
-      }
-      if (plow.active) {
-        const speed = (W + 160) / 2.6; // cross in ~2.6s
-        plow.x += plow.dir * speed * dt;
-        // Clear everything the blade has passed.
-        for (let i = 0; i < cols; i++) {
-          const cx = i * COL;
-          const passed = plow.dir > 0 ? cx < plow.x : cx > plow.x;
-          if (passed) {
-            plow.carry = Math.min(plow.carry + pile[i] * 0.3, 70);
-            pile[i] = 0;
-          }
-        }
-        plow.carry *= 0.985; // the heap ahead sheds as it goes
-        drawPlow();
-        if ((plow.dir > 0 && plow.x > W + 80) || (plow.dir < 0 && plow.x < -80)) {
-          plow.active = false;
+      if (cfg.accumulate) {
+        slump();
+        drawPile();
+        if (!plow.active && averagePile() > PILE_TRIGGER) {
+          plow.active = true;
+          plow.dir = Math.random() < 0.5 ? 1 : -1;
+          plow.x = plow.dir > 0 ? -60 : W + 60;
           plow.carry = 0;
         }
+        if (plow.active) {
+          const speed = (W + 160) / 2.6;
+          plow.x += plow.dir * speed * dt;
+          for (let i = 0; i < cols; i++) {
+            const cx = i * COL;
+            const passed = plow.dir > 0 ? cx < plow.x : cx > plow.x;
+            if (passed) {
+              plow.carry = Math.min(plow.carry + pile[i] * 0.3, 70);
+              pile[i] = 0;
+            }
+          }
+          plow.carry *= 0.985;
+          drawPlow();
+          if ((plow.dir > 0 && plow.x > W + 80) || (plow.dir < 0 && plow.x < -80)) {
+            plow.active = false;
+            plow.carry = 0;
+          }
+        }
+      } else {
+        // Accumulation off: let any existing pile melt away and cancel a plow.
+        plow.active = false;
+        if (meltPile()) drawPile();
       }
 
-      // Sparkles
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.life += dt;
@@ -333,7 +466,7 @@ function SnowCanvas() {
           sparks.splice(i, 1);
           continue;
         }
-        s.vy += 30 * dt; // slight gravity
+        s.vy += 30 * dt;
         s.x += s.vx * dt;
         s.y += s.vy * dt;
         const t = 1 - s.life / s.max;
@@ -342,7 +475,6 @@ function SnowCanvas() {
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size * (0.5 + t), 0, Math.PI * 2);
         ctx.fill();
-        // a little cross-glint
         ctx.globalAlpha = t * 0.6;
         ctx.fillRect(s.x - s.size * 2, s.y - 0.5, s.size * 4, 1);
         ctx.fillRect(s.x - 0.5, s.y - s.size * 2, 1, s.size * 4);
@@ -353,6 +485,7 @@ function SnowCanvas() {
     }
 
     resize();
+    syncCount();
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', onPointer, { passive: true });
     raf = requestAnimationFrame(frame);
@@ -362,7 +495,7 @@ function SnowCanvas() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onPointer);
     };
-  }, []);
+  }, [settingsRef]);
 
   return <canvas ref={ref} className={styles.canvas} aria-hidden="true" />;
 }
