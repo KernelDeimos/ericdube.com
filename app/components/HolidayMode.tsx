@@ -386,10 +386,10 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
       const bob = Math.sin(plow.phase * 34) * 1.8 + (Math.random() - 0.5) * 1.3;
       const rock = Math.sin(plow.phase * 34) * 0.035;
       ctx.save();
-      // plow.x is the clearing boundary — the snow face. The blade is at the
-      // FRONT of the truck, so shift the body back by half its width, leaving
-      // the truck on the cleared ground with only its blade meeting the snow.
-      ctx.translate(plow.x - plow.dir * 18, groundY - 6 + bob);
+      // plow.x is the clearing boundary — the snow face, where the pushed heap
+      // is centred. Sit the truck back behind that heap so its blade meets the
+      // heap's trailing edge rather than burying into the drift.
+      ctx.translate(plow.x - plow.dir * 42, groundY - 6 + bob);
       ctx.rotate(rock);
       // 🚜 faces left by default, so flip it to face the way it's travelling.
       if (plow.dir > 0) ctx.scale(-1, 1);
@@ -404,11 +404,11 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
     function drawCarry() {
       if (plow.carry <= 0) return;
       const groundY = H;
-      const w = 54;
-      const ahead = plow.dir > 0 ? plow.x + w * 0.5 : plow.x - w * 0.5;
+      const half = 28; // heap half-width, centred on the clearing line (plow.x)
       ctx.beginPath();
-      ctx.moveTo(ahead, groundY);
-      ctx.quadraticCurveTo(ahead + plow.dir * 26, groundY - plow.carry, ahead + plow.dir * 52, groundY);
+      ctx.moveTo(plow.x - half, groundY);
+      ctx.quadraticCurveTo(plow.x, groundY - plow.carry * 1.5, plow.x + half, groundY);
+      ctx.closePath();
       ctx.fillStyle = 'rgba(244, 248, 255, 0.95)';
       ctx.fill();
     }
