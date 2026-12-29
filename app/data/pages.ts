@@ -36,8 +36,7 @@ export const PAGES: Page[] = [
   {
     slug: 'behold-a-square',
     title: 'Behold a square',
-    blurb:
-      'An animated geometry joke: a real square morphs into a keyhole-like shape that still has four equal sides and four right angles — then back again.',
+    blurb: 'I saw this picture online a lot and finally decided that it should animate.',
     date: '2026-12-28',
     tags: ['geometry', 'interactive', 'toy'],
     contentPath: '/page-content/behold-a-square/',
@@ -46,9 +45,9 @@ export const PAGES: Page[] = [
   },
   {
     slug: 'hot-wheels-detail',
-    title: 'Are Hot Wheels losing their detail? A look at the evidence',
+    title: 'Are hotwheels cars really becoming boring?',
     blurb:
-      'A side-by-side look at the viral claim that Hot Wheels undersides have lost their detail — with dated photos and sources.',
+      'A viral video says Hot Wheels have lost their detail — but that photo isn’t real. I went through the actual photos people posted, and there’s no conclusive trend either way.',
     date: '2026-12-28',
     tags: ['investigation', 'debunk', 'toys'],
     contentPath: '/page-content/hot-wheels-detail/',
