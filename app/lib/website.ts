@@ -652,18 +652,36 @@ function withProjects(website: Website, tabs: SiteTab[]): SiteTab[] {
 }
 
 /**
+ * The /pages section is defined in code and backed by files under
+ * public/page-content (see app/data/pages.ts) — deliberately not by Sanity. So
+ * its presence on the flagship brand is a code rule rather than a Sanity `tabs`
+ * entry: the default brand always gets the Pages tab (inserted right after
+ * Articles), every other brand never does. Keeping /pages out of the Sanity
+ * schema+data means adding or changing it can't leave Sanity in an inconsistent
+ * state — which is the whole reason this lives here and not in a brand's curated
+ * tabs. A no-op when 'pages' is already present (e.g. an uncurated default brand,
+ * whose ALL_TABS/DEFAULT_NAV_TABS already include it).
+ */
+function withFlagshipPages(website: Website, tabs: SiteTab[]): SiteTab[] {
+  if (!website.isDefault || tabs.includes('pages')) return tabs;
+  const afterArticles = tabs.indexOf('articles');
+  if (afterArticles === -1) return [...tabs, 'pages'];
+  return [...tabs.slice(0, afterArticles + 1), 'pages', ...tabs.slice(afterArticles + 1)];
+}
+
+/**
  * Which routes this brand may serve. A brand that has not curated a list keeps
  * every route reachable — "unlinked but visitable" stays possible, and only an
  * explicit curation makes a section 404. Flagged-off sections are removed
  * regardless, so an unreleased product 404s even where its tab is listed.
  */
 export function enabledTabs(website: Website): SiteTab[] {
-  return withProjects(website, releasable(curatedTabs(website) ?? ALL_TABS));
+  return withProjects(website, releasable(withFlagshipPages(website, curatedTabs(website) ?? ALL_TABS)));
 }
 
 /** Which links the header shows — not the same set as what is reachable. */
 export function navTabs(website: Website): SiteTab[] {
-  return withProjects(website, releasable(curatedTabs(website) ?? DEFAULT_NAV_TABS));
+  return withProjects(website, releasable(withFlagshipPages(website, curatedTabs(website) ?? DEFAULT_NAV_TABS)));
 }
 
 export function isTabEnabled(website: Website, tab: SiteTab): boolean {
