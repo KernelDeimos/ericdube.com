@@ -148,8 +148,8 @@ function draw(t){
     m.setAttribute('x',s.from[0]-cx-M/2); m.setAttribute('y',cy-s.from[1]-M/2);
     m.setAttribute('width',M); m.setAttribute('height',M); m.setAttribute('rx',round?M/2:0);
   });
-  $('angle').textContent=Math.round(deg)+'°';
-  const ok=right, n=$('note');
+  const shown=Math.round(deg), ok=shown===90||shown===270, n=$('note');
+  $('angle').textContent=shown+'°';
   n.textContent=ok?'✓':'✗'; n.className=ok?'':'no'; n.setAttribute('aria-label',ok?'yes':'no');
 }
 
@@ -197,7 +197,7 @@ clock=HOLD+MOVE; show(1); setPlaying(false);
 </script>
 <script>
 (function(){
-  if(window.top===window.self) return; // only when embedded in /pages/:slug
+  if(window.top===window.self) return;
   var st=document.createElement('style');
   st.textContent='html,body{height:auto!important}main{min-height:0!important}#stage{flex:none!important;height:400px!important;max-height:none!important}';
   (document.head||document.documentElement).appendChild(st);
