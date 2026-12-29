@@ -85,8 +85,13 @@ export default function PageDetail() {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [resetKey, setResetKey] = useState(0);
 
+  // A page may declare a fixed height (full-viewport interactive demos that
+  // can't report a content height); otherwise we auto-grow from the embed's
+  // posted height.
+  const autoHeight = !page.height;
   const [height, setHeight] = useState(1600);
   useEffect(() => {
+    if (!autoHeight) return;
     function onMessage(e: MessageEvent) {
       if (e.source !== frameRef.current?.contentWindow) return;
       const d = e.data;
@@ -96,7 +101,7 @@ export default function PageDetail() {
     }
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, []);
+  }, [autoHeight]);
 
   // Remount a fresh editor after a successful submit.
   useEffect(() => {
@@ -118,7 +123,7 @@ export default function PageDetail() {
         src={page.contentPath}
         title={page.title}
         className={styles.frame}
-        style={{ height }}
+        style={{ height: page.height ?? height }}
         loading="lazy"
       />
       {/* Below the article: comments as the main column, the projects / more-

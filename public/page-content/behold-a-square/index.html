@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Behold a square</title>
+<meta name="claude:search" content="An animated geometry joke. A real square morphs into a keyhole-like shape that also has four equal sides and four right angles, then back again. White line drawing on black with pink corner markers, a play button and a scrubber, and live corner angles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--pink:#f07c9a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#000;color:#fff;font:16px/1.5 "Noto Sans",system-ui,sans-serif}
+main{min-height:100%;max-width:860px;margin:auto;padding:clamp(20px,4vh,44px) max(5vw,16px);display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05}
+p{margin:0;font-size:clamp(19px,2.8vw,26px);font-weight:700;line-height:1.3;text-wrap:balance}
+#stage{display:block;width:100%;flex:1 1 300px;min-height:260px;max-height:640px}
+#stage *{fill:none;vector-effect:non-scaling-stroke}
+#shape{stroke:#fff;stroke-width:4;stroke-linejoin:miter}
+#ticks{stroke:#fff;stroke-width:3}
+#marks{stroke:var(--pink);stroke-width:2.5}
+.controls{display:flex;align-items:center;gap:16px}
+button{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fff;color:#000;cursor:pointer}
+button svg{width:18px;height:18px;fill:currentColor}
+button.playing .i-play,button:not(.playing) .i-pause{display:none}
+.easing{flex:none;display:flex;gap:6px}
+.ease{width:40px;height:40px;border:2px solid transparent;border-radius:6px;color:#8fe3a5;background-color:#123222;background-image:linear-gradient(rgba(143,227,165,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,165,.16) 1px,transparent 1px);background-size:6px 6px;background-position:center;opacity:.6}
+.ease[aria-pressed="true"]{border-color:#8fe3a5;opacity:1}
+.ease:hover{opacity:1}
+.ease svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (max-width:520px){.controls{flex-wrap:wrap}.easing{width:100%;justify-content:flex-end}}
+input{flex:1;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer;--p:0}
+input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#fff calc(10px + var(--p)*(100% - 20px)),#4a4a4a 0)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6px;border:0;border-radius:50%;background:var(--pink)}
+input::-moz-range-track{height:8px;border-radius:4px;background:#4a4a4a}
+input::-moz-range-progress{height:8px;border-radius:4px;background:#fff}
+input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--pink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+dt{font-size:12px;color:#a8a8a8}
+dd{margin:0;font-size:clamp(15px,2vw,18px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+dd small{margin-left:.4em;font-size:1em;font-weight:700;color:#8fe3a5}
+dd small.no{color:var(--pink)}
+.def{font-size:clamp(26px,4.4vw,42px);line-height:1.2}
+.def::before,.def::after{font-size:1.9em;line-height:0;vertical-align:-.38em;color:var(--pink)}
+.def::before{content:"\201C";margin-right:.06em}
+.def::after{content:"\201D";margin-left:.04em}
+.coda{font-weight:400;color:#c4c4c4}
+</style>
+</head>
+<body>
+<main>
+<h1>Behold a square</h1>
+<svg id="stage" viewBox="-0.8 -0.62 1.6 1.24" role="img" aria-label="A square morphing into a keyhole-like shape with four equal sides and four right angles">
+<path id="shape"/><path id="ticks"/><g id="marks"><rect/><rect/><rect/><rect/></g>
+</svg>
+<div class="controls">
+<button id="play" type="button" aria-label="Play"><svg class="i-pause" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14"/><rect x="11.5" y="3" width="4.5" height="14"/></svg><svg class="i-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3 17 10 6 17Z"/></svg></button>
+<input id="scrub" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position between the real square and the other shape">
+<div class="easing" id="easing" role="group" aria-label="Animation easing">
+<button class="ease" type="button" data-ease="inout" aria-pressed="true" aria-label="Ease in-out" title="Ease in-out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C6.67 20 9.33 20 12 12C14.67 4 17.33 4 20 4"/></svg></button>
+<button class="ease" type="button" data-ease="in" aria-pressed="false" aria-label="Ease in" title="Ease in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C9.33 20 14.67 20 20 4"/></svg></button>
+<button class="ease" type="button" data-ease="out" aria-pressed="false" aria-label="Ease out" title="Ease out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C9.33 4 14.67 4 20 4"/></svg></button>
+<button class="ease" type="button" data-ease="linear" aria-pressed="false" aria-label="Linear" title="Linear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button>
+</div>
+</div>
+<dl>
+<div><dt>Four sides</dt><dd>All equal<small aria-label="yes">✓</small></dd></div>
+<div><dt>Right-hand corners</dt><dd>90°<small aria-label="yes">✓</small></dd></div>
+<div><dt>Left-hand corners</dt><dd><span id="angle">90°</span><small id="note" aria-label="yes">✓</small></dd></div>
+</dl>
+<p class="def">A shape with four sides of equal length, with four right angles.</p>
+<p class="coda">Definitions are important.</p>
+</main>
+<script>
+{
+/* Every side has length 1. The two straight sides stay straight; the right side
+   bends through angle a and the left side through angle b. Keeping the right-hand
+   corners at 90 degrees and the outline closed fixes a for each b. */
+const PI=Math.PI, $=id=>document.getElementById(id);
+const THETA=PI+1-Math.sqrt((PI+1)**2-2*PI), B_END=2*PI-THETA;
+const sinc=x=>Math.abs(x)<1e-6?1:Math.sin(x)/x;
+
+function solveA(b){
+  let lo=0, hi=1;
+  for(let i=0;i<50;i++){
+    const a=(lo+hi)/2;
+    if(sinc(a/2)-2*Math.sin(a/2)>sinc(b/2)) lo=a; else hi=a;
+  }
+  return (lo+hi)/2;
+}
+
+/* Walk the outline counter-clockwise, y up, from the lower left corner. */
+function build(t){
+  const b=t*B_END, a=t?solveA(b):0;
+  const turnLeft=(PI-a-b)/2;            // exterior turn at each left-hand corner
+  const bends=[0,a,0,b], turns=[PI/2,PI/2,turnLeft,turnLeft];
+  let x=0, y=0, h=0;
+  const sides=bends.map((k,i)=>{
+    const chord=f=>{const l=f*sinc(k*f/2), d=h+k*f/2; return [x+l*Math.cos(d), y+l*Math.sin(d)]};
+    const s={k, from:[x,y], mid:chord(.5), dir:h+k/2, to:chord(1)};
+    [x,y]=s.to; h+=k+turns[i];
+    return s;
+  });
+  return {sides, inside:PI-turnLeft};
+}
+
+function bounds(sides){
+  let x0=9,x1=-9,y0=9,y1=-9;
+  for(const s of sides){
+    const h=s.dir-s.k/2;
+    for(let i=0;i<=60;i++){
+      const f=i/60, l=f*sinc(s.k*f/2), d=h+s.k*f/2, x=s.from[0]+l*Math.cos(d), y=s.from[1]+l*Math.sin(d);
+      x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    }
+  }
+  return [(x0+x1)/2,(y0+y1)/2];
+}
+
+const marks=[...$('marks').children], M=.036, TICK=.028;
+function draw(t){
+  const {sides,inside}=build(t), [cx,cy]=bounds(sides);
+  const pt=([x,y])=>`${(x-cx).toFixed(5)} ${(cy-y).toFixed(5)}`;
+  $('shape').setAttribute('d','M'+pt(sides[0].from)+sides.map(s=>
+    s.k<1e-3?'L'+pt(s.to):`A${1/s.k} ${1/s.k} 0 ${s.k>PI?1:0} 0 ${pt(s.to)}`).join('')+'Z');
+  $('ticks').setAttribute('d',sides.map(s=>{
+    const nx=-Math.sin(s.dir)*TICK, ny=Math.cos(s.dir)*TICK, [x,y]=s.mid;
+    return 'M'+pt([x-nx,y-ny])+'L'+pt([x+nx,y+ny]);
+  }).join(''));
+  const deg=inside*180/PI, right=t<.0005||t>.9995;
+  sides.forEach((s,i)=>{
+    const m=marks[i], round=(i===0||i===3)&&!right;   // circle = not a right angle just now
+    m.setAttribute('x',s.from[0]-cx-M/2); m.setAttribute('y',cy-s.from[1]-M/2);
+    m.setAttribute('width',M); m.setAttribute('height',M); m.setAttribute('rx',round?M/2:0);
+  });
+  $('angle').textContent=Math.round(deg)+'°';
+  const ok=right, n=$('note');
+  n.textContent=ok?'✓':'✗'; n.className=ok?'':'no'; n.setAttribute('aria-label',ok?'yes':'no');
+}
+
+const MOVE=4200, HOLD=1500, CYCLE=2*(MOVE+HOLD);
+const EASES={
+  inout:[u=>u<.5?4*u**3:1-(2-2*u)**3/2, v=>v<.5?Math.cbrt(v/4):1-Math.cbrt(2*(1-v))/2],
+  in:[u=>u**3, v=>Math.cbrt(v)],
+  out:[u=>1-(1-u)**3, v=>1-Math.cbrt(1-v)],
+  linear:[u=>u, v=>v]
+};
+let [ease,unease]=EASES.inout;
+function at(c){
+  if(c<HOLD) return 0;
+  if(c<HOLD+MOVE) return ease((c-HOLD)/MOVE);
+  if(c<2*HOLD+MOVE) return 1;
+  return 1-ease((c-2*HOLD-MOVE)/MOVE);
+}
+let clock=0, last=0, playing=false, raf=0;
+function show(t){draw(t); $('scrub').value=1-t; $('scrub').style.setProperty('--p',1-t)}
+function frame(now){
+  clock=(clock+Math.min(now-last,100))%CYCLE; last=now;
+  show(at(clock)); raf=requestAnimationFrame(frame);
+}
+function setPlaying(on){
+  playing=on; $('play').setAttribute('aria-label',on?'Pause':'Play'); $('play').classList.toggle('playing',on);
+  cancelAnimationFrame(raf);
+  if(on){last=performance.now(); raf=requestAnimationFrame(frame)}
+}
+$('play').addEventListener('click',()=>setPlaying(!playing));
+document.querySelectorAll('.ease').forEach(b=>b.addEventListener('click',()=>{
+  const t=1-$('scrub').value;
+  document.querySelectorAll('.ease').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  [ease,unease]=EASES[b.dataset.ease];
+  if(clock>=HOLD&&clock<HOLD+MOVE) clock=HOLD+MOVE*unease(t);
+  else if(clock>=2*HOLD+MOVE) clock=2*HOLD+MOVE+MOVE*unease(1-t);
+}));
+$('scrub').addEventListener('input',e=>{
+  setPlaying(false);
+  const v=+e.target.value, t=1-v;
+  clock=HOLD+MOVE*unease(t); e.target.style.setProperty('--p',v);
+  draw(t);
+});
+clock=HOLD+MOVE; show(1); setPlaying(false);
+}
+</script>
+<script>
+/* host-embed height reporter (no-op for fixed-height pages, kept for consistency). */
+(function(){
+  if(window.top===window.self) return;
+  function h(){return Math.max(document.body.scrollHeight, document.body.offsetHeight);}
+  var last=0;
+  function post(){var v=h(); if(v!==last){last=v; try{parent.postMessage({type:'ericdube-page-height',height:v},'*');}catch(e){}}}
+  addEventListener('load',post); addEventListener('resize',post);
+})();
+</script></body>
+</html>

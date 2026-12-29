@@ -22,9 +22,25 @@ export type Page = {
   /** Project slugs (see app/data/projects.ts) to surface in this page's
    *  footer — per-article, so each page funnels to what it chooses. */
   projects?: string[];
+  /** Optional fixed iframe height (any CSS length) for pages that are a
+   *  full-viewport interactive demo rather than a scrolling article — those
+   *  can't report a content height to auto-size. Omit for normal articles,
+   *  which auto-grow to fit via the embed's height postMessage. */
+  height?: string;
 };
 
 export const PAGES: Page[] = [
+  {
+    slug: 'behold-a-square',
+    title: 'Behold a square',
+    blurb:
+      'An animated geometry joke: a real square morphs into a keyhole-like shape that still has four equal sides and four right angles — then back again.',
+    date: '2026-12-28',
+    tags: ['geometry', 'interactive', 'toy'],
+    contentPath: '/page-content/behold-a-square/',
+    projects: ['erguil'],
+    height: 'min(88vh, 960px)',
+  },
   {
     slug: 'hot-wheels-detail',
     title: 'Are Hot Wheels losing their detail? A look at the evidence',
