@@ -20,13 +20,13 @@
   border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
   border-radius: 0.6rem;
   padding: 1.25rem 1.4rem;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
+  cursor: pointer;
 }
 
 .card:hover,
 .card:focus-visible {
   border-color: var(--color-mustard, #e0b341);
-  transform: translateY(-2px);
   outline: none;
 }
 

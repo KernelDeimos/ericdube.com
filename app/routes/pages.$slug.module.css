@@ -26,10 +26,28 @@
   /* height is set inline from the embedded page's posted height */
 }
 
+/* Below the article: comments (main) + projects/more-pages (right sidebar),
+   together spanning the article width. Collapses to one column when narrow. */
+.afterArticle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+  gap: 2.75rem;
+  align-items: start;
+  margin: 3rem 0 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+}
+
+@media (max-width: 880px) {
+  .afterArticle {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
 /* --- Comments --- */
 .comments {
-  margin: 3.5rem 0 4rem;
-  max-width: 68ch;
+  min-width: 0;
 }
 
 .commentsHeading {

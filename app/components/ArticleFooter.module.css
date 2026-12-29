@@ -1,11 +1,11 @@
+/* Rendered in the right-hand sidebar beside the comments (see pages.$slug). */
 .footer {
-  border-top: 1px solid var(--line, rgba(148, 163, 184, 0.25));
-  margin-top: 3rem;
-  padding: 2.5rem 0 3.5rem;
+  position: sticky;
+  top: 1.5rem;
 }
 
 .block + .block {
-  margin-top: 2.5rem;
+  margin-top: 2rem;
 }
 
 .heading {
@@ -21,7 +21,7 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1rem;
 }
 
@@ -34,13 +34,13 @@
   border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
   border-radius: 0.6rem;
   padding: 1rem 1.1rem;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
+  cursor: pointer;
 }
 
 .card:hover,
 .card:focus-visible {
   border-color: var(--color-mustard, #e0b341);
-  transform: translateY(-2px);
   outline: none;
 }
 

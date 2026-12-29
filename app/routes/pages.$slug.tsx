@@ -121,10 +121,11 @@ export default function PageDetail() {
         style={{ height }}
         loading="lazy"
       />
-      <ArticleFooter projects={projects} related={related} />
-
+      {/* Below the article: comments as the main column, the projects / more-
+          pages footer as a right sidebar — together spanning the article width. */}
       <Container>
-        <section className={styles.comments} aria-labelledby="comments-heading">
+        <div className={styles.afterArticle}>
+          <section className={styles.comments} aria-labelledby="comments-heading">
           <h2 id="comments-heading" className={styles.commentsHeading}>
             Comments{comments.length ? ` (${comments.length})` : ''}
           </h2>
@@ -180,7 +181,11 @@ export default function PageDetail() {
               {submitting ? 'Submitting…' : 'Submit comment'}
             </button>
           </Form>
-        </section>
+          </section>
+          <aside className={styles.sidebar}>
+            <ArticleFooter projects={projects} related={related} />
+          </aside>
+        </div>
       </Container>
     </>
   );
