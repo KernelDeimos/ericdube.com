@@ -318,9 +318,13 @@ function RichText({ section }: { section: RichTextSection }) {
 function Portfolio({
   section,
   data,
+  demos,
 }: {
   section: PortfolioSection;
   data: PortfolioData | null;
+  /** Flagship-only web-demos block, rendered between the social links and the
+   *  projects (see home.tsx). */
+  demos?: React.ReactNode;
 }) {
   if (!data) return null;
   return (
@@ -328,6 +332,7 @@ function Portfolio({
       {section.showSocialLinks !== false && (
         <SocialLinks links={data.socialLinks} heading={data.socialHeading} />
       )}
+      {demos}
       {section.showProjects !== false && <GitHubProjects projects={data.projects} />}
       {section.showMusings !== false && <MusingsCarousel musings={data.musings} />}
     </>
@@ -337,9 +342,13 @@ function Portfolio({
 export function HomeSections({
   sections,
   portfolio,
+  flagshipDemos,
 }: {
   sections: HomeSection[];
   portfolio: PortfolioData | null;
+  /** Flagship-only web-demos block, injected into the portfolio section between
+   *  the social links and the projects. */
+  flagshipDemos?: React.ReactNode;
 }) {
   return (
     <>
@@ -364,7 +373,9 @@ export function HomeSections({
           case 'richTextSection':
             return <RichText key={section._key} section={section} />;
           case 'portfolioSection':
-            return <Portfolio key={section._key} section={section} data={portfolio} />;
+            return (
+              <Portfolio key={section._key} section={section} data={portfolio} demos={flagshipDemos} />
+            );
           default:
             // An unknown _type means content authored against a newer schema
             // than this deploy. Skip it rather than crash the whole page.

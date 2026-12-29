@@ -65,8 +65,34 @@ function DemoVideoPreview({ slug }: { slug: string }) {
   );
 }
 
-export function DemoCard({ demo }: { demo: Demo }) {
+export function DemoCard({ demo, compact }: { demo: Demo; compact?: boolean }) {
   const external = demo.external ? { target: '_blank', rel: 'noreferrer' } : {};
+  // Compact (home page): just the clip and the title, no description or CTA.
+  if (compact) {
+    return (
+      <li>
+        <a
+          href={demo.file}
+          {...external}
+          title={demo.title}
+          style={{
+            display: 'block',
+            textDecoration: 'none',
+            color: 'inherit',
+            borderRadius: '0.5rem',
+            overflow: 'hidden',
+            background: 'rgba(255,255,255,0.04)',
+            border: '1px solid rgba(255,255,255,0.08)',
+            height: '100%',
+          }}
+        >
+          {demo.media && <DemoPreview slug={demo.media} still={demo.still} />}
+          <div style={{ height: '4px', background: demo.accent }} />
+          <h3 style={{ margin: 0, padding: '0.7rem 1rem', fontSize: '1.05rem' }}>{demo.title}</h3>
+        </a>
+      </li>
+    );
+  }
   return (
     <li>
       <a

@@ -96,30 +96,47 @@ export default function Home() {
 
   return (
     <Container style={{ paddingTop: '1rem' }}>
-      <HomeSections sections={sections} portfolio={portfolio} />
-      {isFlagship && (
-        <section style={{ marginTop: '3.5rem' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'baseline',
-              justifyContent: 'space-between',
-              gap: '1rem',
-              marginBottom: '1.5rem',
-            }}
-          >
-            <h2 style={{ fontSize: '2rem', margin: 0 }}>Web Demos</h2>
-            <Link to="/demos" style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none' }}>
-              See all demos →
-            </Link>
-          </div>
-          <ul style={demoGridStyle}>
-            {webDemos.map((d) => (
-              <DemoCard key={d.file} demo={d} />
-            ))}
-          </ul>
-        </section>
-      )}
+      <HomeSections
+        sections={sections}
+        portfolio={portfolio}
+        flagshipDemos={isFlagship ? <WebDemosSection /> : undefined}
+      />
     </Container>
+  );
+}
+
+/**
+ * The flagship web-demos block shown on the home page — compact cards (just the
+ * clip and the title) with a link through to the full /demos page. Rendered
+ * between "Find Me" and "Projects" (see HomeSections / Portfolio).
+ */
+function WebDemosSection() {
+  return (
+    <section className={styles.section}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          gap: '1rem',
+          marginBottom: '1.25rem',
+        }}
+      >
+        <h2 className={styles.heading} style={{ margin: 0 }}>
+          Web Demos
+        </h2>
+        <Link
+          to="/demos"
+          style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
+        >
+          See all demos →
+        </Link>
+      </div>
+      <ul style={demoGridStyle}>
+        {webDemos.map((d) => (
+          <DemoCard key={d.file} demo={d} compact />
+        ))}
+      </ul>
+    </section>
   );
 }
