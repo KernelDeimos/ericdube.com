@@ -37,6 +37,7 @@ const webDemos: Demo[] = [
     blurb: 'A 3D multiplayer environment where you can jump around and place cubes.',
     accent: '#f59e0b',
     external: true,
+    media: 'craftgate',
   },
 ];
 
