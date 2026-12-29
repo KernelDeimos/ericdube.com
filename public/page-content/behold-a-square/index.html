@@ -46,6 +46,12 @@ dd small.no{color:var(--pink)}
 .def::before{content:"\201C";margin-right:.06em}
 .def::after{content:"\201D";margin-left:.04em}
 .coda{font-weight:400;color:#c4c4c4}
+.downloads{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto;padding-top:clamp(12px,2vh,20px);border-top:1px solid #2a2a2a}
+.downloads .lbl{font-size:14px;color:#a8a8a8;margin-right:2px}
+.dl{display:inline-flex;align-items:center;gap:.5em;text-decoration:none;color:#fff;border:1px solid #4a4a4a;border-radius:8px;padding:8px 14px;font-size:15px;font-weight:700}
+.dl:hover,.dl:focus-visible{border-color:var(--pink)}
+.dl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl small{font-weight:400;color:#8fe3a5}
 </style>
 </head>
 <body>
@@ -71,6 +77,11 @@ dd small.no{color:var(--pink)}
 </dl>
 <p class="def">A shape with four sides of equal length, with four right angles.</p>
 <p class="coda">Definitions are important.</p>
+<div class="downloads">
+<span class="lbl">Download the animation:</span>
+<a class="dl" href="square.gif" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>GIF <small>· 2&nbsp;MB</small></a>
+<a class="dl" href="square-abridged.gif" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>GIF, smaller <small>· 400&nbsp;KB</small></a>
+</div>
 </main>
 <script>
 {
