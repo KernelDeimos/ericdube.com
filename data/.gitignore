@@ -1,0 +1,5 @@
+# Runtime data (comments SQLite DB, uploaded images, salts). Kept out of the
+# repo but the directory itself is preserved so the app always has somewhere to
+# write — survives `git pull` and `npm run build` with no env var.
+*
+!.gitignore

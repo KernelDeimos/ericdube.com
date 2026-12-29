@@ -38,6 +38,15 @@ export default [
   // full-bleed: serves the artifact's raw self-contained HTML (no site chrome)
   route("artifacts/:slug", "routes/artifacts.$slug.tsx"),
   route("api/zerogpt", "routes/api.zerogpt.tsx"),
+  // Serves approved comment images (resource route, no chrome). The comment
+  // form + list live on the /pages/:slug route itself.
+  route("pages/comment-image/:id", "routes/pages.comment-image.$id.tsx"),
+  // Comment moderation admin, gated by the Coherent Constructs OIDC provider.
+  route("pages/moderate", "routes/pages.moderate.tsx"),
+  route("pages/moderate/image/:id", "routes/pages.moderate.image.$id.tsx"),
+  route("auth/login", "routes/auth.login.tsx"),
+  route("auth/callback", "routes/auth.callback.tsx"),
+  route("auth/logout", "routes/auth.logout.tsx"),
   // Computed per request (per-brand), not maintained files — see each route.
   route("sitemap.xml", "routes/sitemap.xml.tsx"),
   route("robots.txt", "routes/robots.txt.tsx"),

@@ -25,3 +25,150 @@
   border: 0;
   /* height is set inline from the embedded page's posted height */
 }
+
+/* --- Comments --- */
+.comments {
+  margin: 3.5rem 0 4rem;
+  max-width: 68ch;
+}
+
+.commentsHeading {
+  font-size: 1.4rem;
+  margin: 0 0 1.25rem;
+}
+
+.empty {
+  color: var(--mute, #94a3b8);
+  margin: 0 0 2rem;
+}
+
+.commentList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.comment {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+  border-radius: 10px;
+}
+
+.commentMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.commentAuthor {
+  font-weight: 600;
+}
+
+.commentDate {
+  font-size: 0.8rem;
+  color: var(--mute, #94a3b8);
+}
+
+.commentBody {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.commentImage {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 0.85rem;
+  border-radius: 8px;
+}
+
+.commentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+  border-radius: 12px;
+}
+
+.formHeading {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.note {
+  margin: -0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--mute, #94a3b8);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.field input[type='text'],
+.field textarea {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.35));
+  border-radius: 8px;
+  background: var(--bg, transparent);
+  color: inherit;
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.pasted {
+  font-size: 0.8rem;
+  color: var(--mute, #94a3b8);
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.submit {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--accent-primary, #2563eb);
+  color: #fff;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.success {
+  margin: 0;
+  color: var(--accent-primary, #16a34a);
+  font-weight: 500;
+}
+
+.error {
+  margin: 0;
+  color: #dc2626;
+  font-weight: 500;
+}
