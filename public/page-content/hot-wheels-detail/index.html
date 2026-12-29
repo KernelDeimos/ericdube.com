@@ -9,7 +9,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,.yr{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}
 .in{max-width:1240px;margin:auto;padding:0 max(4vw,16px)}
-header{border-top:14px solid var(--track);padding:clamp(28px,4vw,48px) 0 0}
+header{padding:clamp(28px,4vw,48px) 0 0}
 .wrap{overflow-x:auto;padding-bottom:10px}
 .chart{position:relative;height:440px;margin-left:28px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .g{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
@@ -26,8 +26,7 @@ header{border-top:14px solid var(--track);padding:clamp(28px,4vw,48px) 0 0}
 section{padding:clamp(32px,5vw,64px) 0}
 h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
 section>.in>p{max-width:68ch}
-ol{list-style:none;margin:36px 0 0;padding:0 0 0 36px;position:relative}
-ol::before{content:"";position:absolute;left:0;top:0;bottom:0;width:16px;background:var(--track);border-radius:8px}
+ol{list-style:none;margin:36px 0 0;padding:0}
 li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 36px;padding-bottom:56px;scroll-margin-top:20px}
 li:last-child{padding-bottom:0}
 img{display:block;width:100%;height:auto;border-radius:6px}
@@ -48,7 +47,14 @@ h1{font-size:clamp(38px,5.6vw,68px);text-wrap:balance}
 .intro p{font-size:clamp(18px,1.8vw,21px);max-width:44ch;margin:20px 0 0}
 figure{margin:0}figcaption{margin-top:8px}
 .real+.real{margin-top:48px}
-@media(max-width:680px){.intro{margin-bottom:36px}.examples{flex-direction:column}.examples figure{flex:none!important;width:100%}li,.real{grid-template-columns:minmax(0,1fr)}ol{padding-left:28px}}
+.comments{margin-top:24px}
+.snip{position:relative;width:fit-content;max-width:100%;margin:0 0 28px}
+.snip img{width:auto;max-width:100%}
+.snip .tag{position:absolute;right:16px;bottom:0;transform:translateY(50%);padding:3px 12px;border-radius:8px;border:2px solid #0b4fc4;background:#0b4fc4;color:#fff;font-size:14px;font-weight:600;line-height:1.4}
+.snip .tag.shown{background:#fff;color:#1b1512;border-color:#1b1512}
+.comments p{max-width:68ch;margin:0 0 40px}
+.comments .lead{margin-bottom:16px}
+@media(max-width:680px){.intro{margin-bottom:36px}.examples{flex-direction:column}.examples figure{flex:none!important;width:100%}li,.real{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><div class="in">
 <div class="intro">
@@ -65,6 +71,22 @@ figure{margin:0}figcaption{margin-top:8px}
 <p>One point for each group of parts visible in the photo: engine or gearbox, driveshaft or axle, exhaust, suspension, and frame or floor structure. Paint, wheels and opening parts are not assessed.</p>
 <p>Cars are placed by © year, which belongs to the design. A toy can be made years later: since 2008, a date code on the base gives the year as a letter and the week as two digits (<a href="https://164custom.com/hot-wheels-date-codes_HW.html">date-code chart</a>).</p>
 <ol id="list"></ol>
+</div></section>
+<section><div class="in">
+<h2>A quick tangent on Facebook comments</h2>
+<p>One thing I really noticed during my research was how unreliable Facebook's classification for comments is. Facebook has a "hidden" section which you can optionally reveal - and it's a good thing you can because some comments with real information are buried here while other comments that seem to fit "offensive, off-topic or spam" did not receive this treatment.</p>
+<div class="comments">
+<div class="snip"><img src="img/comments/2-sad.png" width="480" height="290" alt="Hidden comment: Sad, with a photo of a plain toy car base in its packaging."><span class="tag">hidden</span></div>
+<p>This comment provides an anecdote supporting the claim. Comments with photos are fantastic because that really helps paint a more accurate representation of the truth; some people's photos will support the claim even if it's not accurate, but everyone still needs to put theirs on the table and measure it before we know what an average one looks like.</p>
+<div class="snip"><img src="img/comments/3-panels.png" width="652" height="92" alt="Hidden comment: For starters. If you have ever worked on a car in your life. Youd know all the new cars undercarriages are cover in plastic panels. Soo its actually on point. Idiots."><span class="tag">hidden</span></div>
+<p>This is an interesting point that people also brought up on the Reddit thread most of the photos of real Hotwheels cars I found came from. I'm not sure why this was hidden either. My best guess is it was the unnecessary display of arrogance at the end - to which I'd like to rebuke "people aren't idiots just because they don't know something, you ignoramus" - but isn't that kind of on par for the comments section anyway?</p>
+<p class="lead">Other comments in the hidden section were completely innocuous:</p>
+<div class="snip"><img src="img/comments/4-cost.png" width="480" height="73" alt="Hidden comment: Cost more less quality."><span class="tag">hidden</span></div>
+<div class="snip"><img src="img/comments/5-tag.png" width="480" height="72" alt="Hidden comment: just a tag of another person, whose name is blurred."><span class="tag">hidden</span></div>
+<p class="lead">It's odd when every single one of the hidden comments is a false positive. I wonder if there are false negatives.</p>
+<div class="snip"><img src="img/comments/not-hidden-joke.png" width="480" height="74" alt="Comment that was not hidden: Just like a woman, with a weary and an unamused emoji."><span class="tag shown">not hidden</span></div>
+<p>Right, women are famously exactly identical to the perceived decline of hotwheels cars. I'm sure nobody would find this comment offensive.</p>
+</div>
 </div></section>
 <section><div class="in">
 <h2>Sometimes real cars just look like that</h2>
