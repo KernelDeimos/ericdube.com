@@ -192,13 +192,17 @@ clock=HOLD+MOVE; show(1); setPlaying(false);
 }
 </script>
 <script>
-/* host-embed height reporter (no-op for fixed-height pages, kept for consistency). */
 (function(){
-  if(window.top===window.self) return;
+  if(window.top===window.self) return; // only when embedded in /pages/:slug
+  var st=document.createElement('style');
+  st.textContent='html,body{height:auto!important}main{min-height:0!important}#stage{flex:none!important;height:400px!important;max-height:none!important}';
+  (document.head||document.documentElement).appendChild(st);
   function h(){return Math.max(document.body.scrollHeight, document.body.offsetHeight);}
   var last=0;
   function post(){var v=h(); if(v!==last){last=v; try{parent.postMessage({type:'ericdube-page-height',height:v},'*');}catch(e){}}}
   addEventListener('load',post); addEventListener('resize',post);
+  if(window.ResizeObserver) new ResizeObserver(post).observe(document.body);
+  setTimeout(post,300); setTimeout(post,1200);
 })();
 </script></body>
 </html>

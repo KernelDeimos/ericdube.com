@@ -39,7 +39,6 @@ export const PAGES: Page[] = [
     tags: ['geometry', 'interactive', 'toy'],
     contentPath: '/page-content/behold-a-square/',
     projects: ['erguil'],
-    height: 'min(88vh, 960px)',
   },
   {
     slug: 'hot-wheels-detail',
