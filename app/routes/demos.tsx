@@ -11,9 +11,21 @@ type Demo = {
   external?: boolean;
   /** Preview slug under /demos/preview/ (<slug>.webm/.mp4/.jpg), if captured. */
   media?: string;
+  /** Show the preview as a still image (<slug>.jpg) rather than a looping video. */
+  still?: boolean;
 };
 
 const webDemos: Demo[] = [
+  {
+    title: 'Online Holiday Card',
+    file: 'https://onlineholidaycard.com',
+    blurb:
+      'Design a holiday card in your browser — pick from hundreds of graphics or just describe the card you want and the AI design partner builds it, then preview it in 3D and share it with a QR code.',
+    accent: '#e5484d',
+    external: true,
+    media: 'onlineholidaycard',
+    still: true,
+  },
   {
     title: 'Particle Life',
     file: '/demos/particle-life',
@@ -99,7 +111,23 @@ const gridStyle = {
 // A short looping preview that plays only while on screen (and only if motion
 // is allowed — otherwise it stays on its poster frame). preload="none" + the
 // IntersectionObserver keep a page full of these cheap.
-function DemoPreview({ slug }: { slug: string }) {
+function DemoPreview({ slug, still }: { slug: string; still?: boolean }) {
+  if (still) {
+    return (
+      <div style={{ aspectRatio: '16 / 9', background: '#0b0b10', overflow: 'hidden' }}>
+        <img
+          src={`/demos/preview/${slug}.jpg`}
+          alt=""
+          loading="lazy"
+          style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
+        />
+      </div>
+    );
+  }
+  return <DemoVideoPreview slug={slug} />;
+}
+
+function DemoVideoPreview({ slug }: { slug: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -153,7 +181,7 @@ function DemoCard({ demo }: { demo: Demo }) {
           height: '100%',
         }}
       >
-        {demo.media && <DemoPreview slug={demo.media} />}
+        {demo.media && <DemoPreview slug={demo.media} still={demo.still} />}
         <div style={{ height: '6px', background: demo.accent }} />
         <div style={{ padding: '1.1rem 1.25rem' }}>
           <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.25rem' }}>{demo.title}</h3>
