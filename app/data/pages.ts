@@ -1,0 +1,47 @@
+// Human-authored, non-Sanity "Pages" — hand-written articles that live in the
+// repo, not the Studio. Each entry is a self-contained static page under
+// public/page-content/<slug>/ (its own HTML/CSS/JS), embedded by the
+// /pages/:slug route, which wraps it in site chrome and the auto footer.
+//
+// To add a page: drop its self-contained files in public/page-content/<slug>/
+// and add an entry here. The footer's "related" block builds itself from this
+// list (other pages) plus the project slugs each page names — nothing to edit
+// per-page by hand.
+
+export type Page = {
+  /** URL slug: served at /pages/<slug>. */
+  slug: string;
+  title: string;
+  /** One-line summary — used on the list, the related-cards, and SEO. */
+  blurb: string;
+  /** ISO date (YYYY-MM-DD). */
+  date: string;
+  tags?: string[];
+  /** Path (under public/) to the self-contained page embedded in the frame. */
+  contentPath: string;
+  /** Project slugs (see app/data/projects.ts) to surface in this page's
+   *  footer — per-article, so each page funnels to what it chooses. */
+  projects?: string[];
+};
+
+export const PAGES: Page[] = [
+  {
+    slug: 'hot-wheels-detail',
+    title: 'Are Hot Wheels losing their detail? A look at the evidence',
+    blurb:
+      'A side-by-side look at the viral claim that Hot Wheels undersides have lost their detail — with dated photos and sources.',
+    date: '2026-12-28',
+    tags: ['investigation', 'debunk', 'toys'],
+    contentPath: '/page-content/hot-wheels-detail/',
+    projects: ['erguil'],
+  },
+];
+
+export function pageBySlug(slug: string): Page | null {
+  return PAGES.find((p) => p.slug === slug) ?? null;
+}
+
+/** Other pages, newest first — the "more pages" half of the footer. */
+export function otherPages(slug: string): Page[] {
+  return PAGES.filter((p) => p.slug !== slug).sort((a, b) => b.date.localeCompare(a.date));
+}

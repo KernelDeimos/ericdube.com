@@ -1,0 +1,73 @@
+.footer {
+  border-top: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+  margin-top: 3rem;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.block + .block {
+  margin-top: 2.5rem;
+}
+
+.heading {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute, #94a3b8);
+  margin: 0 0 1rem;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.25));
+  border-radius: 0.6rem;
+  padding: 1rem 1.1rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  border-color: var(--color-mustard, #e0b341);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.kind {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-mustard, #e0b341);
+  margin: 0 0 0.3rem;
+}
+
+.name {
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+  line-height: 1.25;
+}
+
+.desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mute, #94a3b8);
+  margin: 0 0 0.9rem;
+}
+
+.cta {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-teal, #4aa6b5);
+}

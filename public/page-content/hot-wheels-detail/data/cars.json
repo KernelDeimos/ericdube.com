@@ -1,0 +1,352 @@
+{
+  "narrativeExamples": [
+    {
+      "id": "red-2026",
+      "image": "img/narrative/red-2026.jpg",
+      "width": 574,
+      "height": 535,
+      "alt": "Three red toy cars seen from below on a cream background, labelled 1997, 2012 and 2026, each plainer than the last",
+      "source": {
+        "site": "Google Images"
+      }
+    },
+    {
+      "id": "yellow-2026",
+      "image": "img/narrative/yellow-2026.jpg",
+      "width": 512,
+      "height": 640,
+      "alt": "Post titled The decline of a civilization, showing the same three cars in yellow on a dark background",
+      "source": {
+        "site": "Facebook",
+        "user": "Pop Iconic",
+        "url": "https://www.facebook.com/61590411510440/posts/its-so-boring-wtf-a-side-by-side-comparison-of-hot-wheels-car-undersides-from-19/122147711607347050/"
+      }
+    },
+    {
+      "id": "yellow-2016",
+      "image": "img/narrative/yellow-2016.jpg",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Post titled Hot wheels losing details over the years, showing three yellow cars on a wooden table labelled 1997, 2012 and 2016",
+      "source": {
+        "site": "Instagram",
+        "user": "thishowthingswork",
+        "url": "https://www.instagram.com/p/DeXJ0dmlCxS/"
+      }
+    }
+  ],
+  "parts": [
+    {
+      "key": "engine",
+      "label": "Engine or gearbox"
+    },
+    {
+      "key": "driveline",
+      "label": "Driveshaft or axle"
+    },
+    {
+      "key": "exhaust",
+      "label": "Exhaust"
+    },
+    {
+      "key": "suspension",
+      "label": "Suspension"
+    },
+    {
+      "key": "frame",
+      "label": "Frame or floor"
+    }
+  ],
+  "cars": [
+    {
+      "id": "torero",
+      "name": "Torero",
+      "shortName": "Torero",
+      "year": 1968,
+      "yearApprox": false,
+      "yearNote": "Year from the photo’s label. The moulded © date is too worn to confirm, and a collector guide dates production from 1969.",
+      "image": "img/torero.jpg",
+      "thumb": "img/thumb/torero.jpg",
+      "parts": {
+        "engine": false,
+        "driveline": false,
+        "exhaust": false,
+        "suspension": false,
+        "frame": false
+      },
+      "assessment": "A plain metal pan with a small nameplate, two holes and two rivets. No mechanical parts are modelled at all.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/bossDocHolliday",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "peepingbomb",
+      "name": "Peeping Bomb",
+      "shortName": "Peeping Bomb",
+      "year": 1969,
+      "yearApprox": false,
+      "yearNote": "© 1969 on the base.",
+      "image": "img/peepingbomb.jpg",
+      "thumb": "img/thumb/peepingbomb.jpg",
+      "parts": {
+        "engine": false,
+        "driveline": false,
+        "exhaust": false,
+        "suspension": false,
+        "frame": true
+      },
+      "assessment": "Bare metal with stepped ridges at the nose and two long rails at the back. It has shape, but no engine, exhaust or axle detail.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/Bellocado",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "nissan300zx",
+      "name": "Nissan 300ZX",
+      "shortName": "Nissan 300ZX",
+      "year": 1984,
+      "yearApprox": false,
+      "yearNote": "© 1984 on the base.",
+      "image": "img/nissan300zx.jpg",
+      "thumb": "img/thumb/nissan300zx.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": true,
+        "exhaust": true,
+        "suspension": true,
+        "frame": false
+      },
+      "assessment": "The gearbox, driveshaft, exhaust pipe and rear suspension arms stand out in raised lines, though the floor around them is flat.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/bossDocHolliday",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "mercedes",
+      "name": "Mercedes C-Class",
+      "shortName": "Mercedes C-Class",
+      "year": 1997,
+      "yearApprox": false,
+      "yearNote": "© 1997 on the base.",
+      "image": "img/mercedes.jpg",
+      "thumb": "img/thumb/mercedes.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": true,
+        "exhaust": true,
+        "suspension": false,
+        "frame": true
+      },
+      "assessment": "Deep, busy relief from end to end: finned gearbox, driveshaft, rear axle, exhaust and floor ribs. The suspension is only hinted at.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/DAASMusic",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "supra",
+      "name": "Toyota Supra",
+      "shortName": "Toyota Supra",
+      "year": 2012,
+      "yearApprox": false,
+      "yearNote": "© 2012. Date code R25: made in 2022.",
+      "image": "img/supra.jpg",
+      "thumb": "img/thumb/supra.jpg",
+      "parts": {
+        "engine": false,
+        "driveline": false,
+        "exhaust": true,
+        "suspension": true,
+        "frame": true
+      },
+      "assessment": "Crisp rear suspension, a silencer with twin tips and a slatted front section. The middle is mostly flat panels carrying text.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/DAASMusic",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "chevy52",
+      "name": "’52 Chevy pickup",
+      "shortName": "’52 Chevy",
+      "year": 2014,
+      "yearApprox": false,
+      "yearNote": "Latest © year reads 2014; an earlier 2000s date is unclear. Date code T08: made in 2024.",
+      "image": "img/chevy52.jpg",
+      "thumb": "img/thumb/chevy52.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": true,
+        "exhaust": true,
+        "suspension": false,
+        "frame": true
+      },
+      "assessment": "A chromed base with full-length frame rails, engine, gearbox, rear axle and an exhaust pipe. Reflections and dim light hide some of the finer shapes, so the score is less certain.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/[deleted]",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "luv",
+      "name": "Custom ’72 Chevy LUV",
+      "shortName": "Chevy LUV",
+      "year": 2015,
+      "yearApprox": false,
+      "yearNote": "© 2015. Date code S51: made in late 2023.",
+      "image": "img/luv.jpg",
+      "thumb": "img/thumb/luv.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": false,
+        "exhaust": true,
+        "suspension": true,
+        "frame": true
+      },
+      "assessment": "Twin exhausts with silencers run the length of the truck, with an engine sump and front suspension ahead of them. Black plastic in dim light makes it look plainer than it is, so the score is less certain.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/[deleted]",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "corvette",
+      "name": "Corvette C7 Z06",
+      "shortName": "Corvette C7",
+      "year": 2016,
+      "yearApprox": false,
+      "yearNote": "© 2016. Date code S15: made in 2023.",
+      "image": "img/corvette.jpg",
+      "thumb": "img/thumb/corvette.jpg",
+      "parts": {
+        "engine": false,
+        "driveline": false,
+        "exhaust": false,
+        "suspension": false,
+        "frame": false
+      },
+      "assessment": "The plainest modern base here: textured plastic, two text panels and channels for the axles. No mechanical parts are modelled. The lettering itself is sharp.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/DAASMusic",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "repu",
+      "name": "Mazda REPU",
+      "shortName": "Mazda REPU",
+      "year": 2016,
+      "yearApprox": false,
+      "yearNote": "© 2016. Date code S05: made in 2023.",
+      "image": "img/repu.jpg",
+      "thumb": "img/thumb/repu.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": true,
+        "exhaust": true,
+        "suspension": true,
+        "frame": false
+      },
+      "assessment": "Same © year as the Corvette, opposite result. Both ends are packed with suspension, axle and exhaust parts in chrome. Only the centre is flat.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/[deleted]",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "skyline",
+      "name": "Nissan Skyline 2000GT-R LBWK",
+      "shortName": "Nissan Skyline",
+      "year": 2021,
+      "yearApprox": false,
+      "yearNote": "© 2021. Date code S12: made in 2023.",
+      "image": "img/skyline.jpg",
+      "thumb": "img/thumb/skyline.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": true,
+        "exhaust": true,
+        "suspension": true,
+        "frame": true
+      },
+      "assessment": "The most complete base here. Jointed driveshaft, gearbox, full exhaust, bracing, suspension arms and spare-wheel well are all distinct. It may come from a pricier line than the basic cars; the photo doesn’t say.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/Koenigseggagerar3",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "funnycar",
+      "name": "Mustang Funny Car (probable)",
+      "shortName": "Funny Car",
+      "year": 2021,
+      "yearApprox": true,
+      "yearNote": "Estimated. The © year is unreadable; toy number GTC94 belongs to a 2021 release.",
+      "image": "img/funnycar.jpg",
+      "thumb": "img/thumb/funnycar.jpg",
+      "parts": {
+        "engine": false,
+        "driveline": false,
+        "exhaust": true,
+        "suspension": false,
+        "frame": true
+      },
+      "assessment": "A smooth central beam with exhaust pipes fanning out at the sides. Little is moulded into the base, but this is a dragster-style chassis, not a road car floor. Dim light makes the score less certain.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/[deleted]",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    },
+    {
+      "id": "corolla",
+      "name": "’72 Toyota Corolla Levin",
+      "shortName": "Toyota Corolla",
+      "year": 2023,
+      "yearApprox": false,
+      "yearNote": "© 2023. Date code T27: made in 2024.",
+      "image": "img/corolla.jpg",
+      "thumb": "img/thumb/corolla.jpg",
+      "parts": {
+        "engine": true,
+        "driveline": true,
+        "exhaust": true,
+        "suspension": true,
+        "frame": true
+      },
+      "assessment": "Leaf springs, driveshaft, rear axle, tailpipe, crossmember and a vented plate under the engine. Shallower than the Skyline, but every group is there.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/bossDocHolliday",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    }
+  ],
+  "realCars": [
+    {
+      "id": "real-corvette",
+      "name": "Chevrolet Corvette",
+      "image": "img/realcorvette.jpg",
+      "alt": "Underside of a real Corvette on a lift, covered by flat black panels",
+      "text": "This is the underside of a full-size Corvette, identified by the person who posted it as a 2020 Stingray. Modern performance cars often have flat panels underneath to smooth the airflow, so a flat toy base can be partly accurate. The flat toy Corvette above is the earlier C7 model, so this is not a like-for-like match.",
+      "source": {
+        "site": "Reddit",
+        "user": "u/ThrownAway17Years",
+        "url": "https://www.reddit.com/r/mildlyinfuriating/comments/1gpm0yi/hot_wheels_losing_details_over_the_years/"
+      }
+    }
+  ]
+}

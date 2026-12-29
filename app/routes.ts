@@ -19,6 +19,10 @@ export default [
     ]),
     route("articles", "routes/articles.tsx"),
     route("articles/:slug", "routes/articles.$slug.tsx"),
+    // Human-authored, file-based pages (app/data/pages.ts) — distinct from the
+    // Sanity `articles` set. Detail embeds a self-contained page + auto footer.
+    route("pages", "routes/pages.tsx"),
+    route("pages/:slug", "routes/pages.$slug.tsx"),
     route("services", "routes/services.tsx"),
     route("projects", "routes/projects.tsx"),
     route("demos", "routes/demos.tsx"),
@@ -29,6 +33,8 @@ export default [
   ]),
   // full-bleed: no site chrome, the demo fills the viewport
   route("demos/particle-life", "routes/demos.particle-life.tsx"),
+  // full-bleed: capability-gated 3D "gearworks" prototype (side-project)
+  route("gearworks", "routes/gearworks.tsx"),
   // full-bleed: serves the artifact's raw self-contained HTML (no site chrome)
   route("artifacts/:slug", "routes/artifacts.$slug.tsx"),
   route("api/zerogpt", "routes/api.zerogpt.tsx"),
