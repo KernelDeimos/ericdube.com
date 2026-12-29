@@ -29,6 +29,7 @@ export type HolidaySettings = {
   accumulate: boolean; // snow piles up + plow
   sparkles: boolean; // cursor sparkles
   lights: boolean; // string lights
+  testMode: boolean; // each flake adds 20x to the pile — to exercise the plow
 };
 
 const DEFAULTS: HolidaySettings = {
@@ -38,6 +39,7 @@ const DEFAULTS: HolidaySettings = {
   accumulate: true,
   sparkles: true,
   lights: true,
+  testMode: false,
 };
 
 type Props = {
@@ -58,6 +60,7 @@ function loadSettings(): HolidaySettings {
       accumulate: parsed.accumulate !== false,
       sparkles: parsed.sparkles !== false,
       lights: parsed.lights !== false,
+      testMode: parsed.testMode === true,
     };
   } catch {
     return DEFAULTS;
@@ -153,7 +156,7 @@ export default function HolidayMode({ allowed, defaultOn, param }: Props) {
 
   const num = (key: 'amount' | 'speed' | 'wind') => (e: React.ChangeEvent<HTMLInputElement>) =>
     persist({ ...settings, [key]: Number(e.target.value) });
-  const bool = (key: 'accumulate' | 'sparkles' | 'lights') => (e: React.ChangeEvent<HTMLInputElement>) =>
+  const bool = (key: 'accumulate' | 'sparkles' | 'lights' | 'testMode') => (e: React.ChangeEvent<HTMLInputElement>) =>
     persist({ ...settings, [key]: e.target.checked });
 
   return (
@@ -209,6 +212,10 @@ export default function HolidayMode({ allowed, defaultOn, param }: Props) {
               <input type="checkbox" checked={settings.lights} onChange={bool('lights')} />
               <span>String lights 🎇</span>
             </label>
+            <label className={styles.checkRow}>
+              <input type="checkbox" checked={settings.testMode} onChange={bool('testMode')} />
+              <span>Snow test mode ⚡ (20× pile)</span>
+            </label>
           </div>
 
           <button type="button" className={styles.reset} onClick={() => persist(DEFAULTS)}>
@@ -256,7 +263,7 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
     let flakes: Flake[] = [];
     let sparks: Spark[] = [];
 
-    const plow = { active: false, x: 0, dir: 1, carry: 0 };
+    const plow = { active: false, x: 0, dir: 1, carry: 0, phase: 0 };
     const PILE_TRIGGER = 46;
     const PILE_MAX = 90;
 
@@ -307,11 +314,11 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
       return pile[i];
     }
 
-    function land(x: number) {
+    function land(x: number, mult: number) {
       const i = Math.max(0, Math.min(cols - 1, Math.floor(x / COL)));
-      pile[i] = Math.min(PILE_MAX, pile[i] + 1.6);
-      if (i > 0) pile[i - 1] = Math.min(PILE_MAX, pile[i - 1] + 0.5);
-      if (i < cols - 1) pile[i + 1] = Math.min(PILE_MAX, pile[i + 1] + 0.5);
+      pile[i] = Math.min(PILE_MAX, pile[i] + 1.6 * mult);
+      if (i > 0) pile[i - 1] = Math.min(PILE_MAX, pile[i - 1] + 0.5 * mult);
+      if (i < cols - 1) pile[i + 1] = Math.min(PILE_MAX, pile[i + 1] + 0.5 * mult);
     }
 
     function slump() {
@@ -383,8 +390,13 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
         ctx.fillStyle = 'rgba(244, 248, 255, 0.95)';
         ctx.fill();
       }
-      ctx.translate(x, groundY - 6);
-      if (plow.dir < 0) ctx.scale(-1, 1);
+      // A bumpy ride: bob up and down and rock slightly while driving.
+      const bob = Math.sin(plow.phase * 34) * 1.8 + (Math.random() - 0.5) * 1.3;
+      const rock = Math.sin(plow.phase * 34) * 0.035;
+      ctx.translate(x, groundY - 6 + bob);
+      ctx.rotate(rock);
+      // 🚜 faces left by default, so flip it to face the way it's travelling.
+      if (plow.dir > 0) ctx.scale(-1, 1);
       ctx.font = '40px serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
@@ -415,7 +427,7 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
         else if (f.x > W + 6) f.x = -6;
         const surface = cfg.accumulate ? H - pileAt(f.x) : H + 8;
         if (f.y >= surface) {
-          if (cfg.accumulate && !plow.active) land(f.x);
+          if (cfg.accumulate && !plow.active) land(f.x, cfg.testMode ? 20 : 1);
           Object.assign(f, makeFlake(true));
           continue;
         }
@@ -434,9 +446,11 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
           plow.dir = Math.random() < 0.5 ? 1 : -1;
           plow.x = plow.dir > 0 ? -60 : W + 60;
           plow.carry = 0;
+          plow.phase = 0;
         }
         if (plow.active) {
-          const speed = (W + 160) / 2.6;
+          plow.phase += dt;
+          const speed = (W + 160) / 4.5; // slower, more deliberate sweep
           plow.x += plow.dir * speed * dt;
           for (let i = 0; i < cols; i++) {
             const cx = i * COL;
