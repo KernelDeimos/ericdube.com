@@ -111,23 +111,34 @@ export default function Home() {
  * between "Find Me" and "Projects" (see HomeSections / Portfolio).
  */
 function WebDemosSection() {
+  // Match the other home sections' heading: small uppercase teal, section
+  // spaced by margin-bottom only (no top padding) — see GitHubProjects.module.css.
   return (
-    <section className={styles.section}>
+    <section style={{ marginBottom: '3rem' }}>
       <div
         style={{
           display: 'flex',
           alignItems: 'baseline',
           justifyContent: 'space-between',
           gap: '1rem',
-          marginBottom: '1.25rem',
+          marginBottom: '1rem',
         }}
       >
-        <h2 className={styles.heading} style={{ margin: 0 }}>
+        <h2
+          style={{
+            fontSize: '1rem',
+            fontWeight: 600,
+            color: 'var(--color-teal)',
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em',
+            margin: 0,
+          }}
+        >
           Web Demos
         </h2>
         <Link
           to="/demos"
-          style={{ color: '#94a3b8', fontSize: '0.9rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
+          style={{ color: 'var(--color-teal)', fontSize: '0.85rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
         >
           See all demos →
         </Link>
