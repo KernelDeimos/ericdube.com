@@ -9,18 +9,24 @@
     "typecheck": "react-router typegen && tsc"
   },
   "dependencies": {
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language-data": "^6.5.2",
     "@portabletext/react": "^6.2.0",
     "@react-router/node": "7.16.0",
     "@react-router/serve": "7.16.0",
     "@sanity/client": "^7.22.1",
     "@sanity/image-url": "^2.1.1",
     "@tailwindcss/typography": "^0.5.20",
+    "@types/sanitize-html": "^2.16.2",
     "@types/three": "^0.185.4",
+    "codemirror": "^6.0.2",
     "fengari-web": "^0.1.4",
     "isbot": "^5.1.36",
+    "marked": "^18.4.5",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-router": "7.16.0",
+    "sanitize-html": "^2.19.0",
     "three": "^0.185.1"
   },
   "devDependencies": {

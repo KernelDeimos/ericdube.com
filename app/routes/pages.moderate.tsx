@@ -5,10 +5,20 @@ import { Form, useLoaderData } from 'react-router';
 import type { Route } from './+types/pages.moderate';
 import { requireAdmin } from '~/lib/admin-auth.server';
 import { listPending, approveComment, deleteComment } from '~/lib/comments.server';
+import { renderComment } from '~/lib/markdown.server';
 
 export async function loader({ request }: Route.LoaderArgs) {
   const email = requireAdmin(request);
-  return { email, pending: listPending() };
+  return {
+    email,
+    pending: listPending().map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      author: c.author,
+      createdAt: c.createdAt,
+      html: renderComment(c.body),
+    })),
+  };
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -54,14 +64,10 @@ export default function Moderate() {
               <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '0.4rem' }}>
                 #{c.id} · /pages/{c.slug} · {fmt(c.createdAt)} · {c.author || 'Anonymous'}
               </div>
-              <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginBottom: '0.6rem' }}>{c.body}</div>
-              {c.image && (
-                <img
-                  src={`/pages/moderate/image/${c.id}`}
-                  alt="pending attachment"
-                  style={{ maxWidth: '100%', maxHeight: 360, borderRadius: 8, display: 'block', marginBottom: '0.6rem' }}
-                />
-              )}
+              <div
+                style={{ overflowWrap: 'anywhere', marginBottom: '0.6rem' }}
+                dangerouslySetInnerHTML={{ __html: c.html }}
+              />
               <div style={{ display: 'flex', gap: '0.6rem' }}>
                 <Form method="post">
                   <input type="hidden" name="id" value={c.id} />
