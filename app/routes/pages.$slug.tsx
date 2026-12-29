@@ -165,10 +165,13 @@ export default function PageDetail() {
               <input type="text" name="author" maxLength={MAX_AUTHOR_CHARS} autoComplete="name" />
             </label>
 
-            <label className={styles.field}>
-              <span>Comment</span>
+            {/* A <div>, NOT a <label>: a label wrapping the editor redirects
+                clicks/focus to the hidden textarea and steals focus from
+                CodeMirror, making it impossible to type. */}
+            <div className={styles.field}>
+              <span className={styles.fieldLabel}>Comment</span>
               <CommentEditor key={resetKey} name="body" maxLength={MAX_BODY_CHARS} placeholder="Markdown supported." />
-            </label>
+            </div>
 
             {/* Honeypot */}
             <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />

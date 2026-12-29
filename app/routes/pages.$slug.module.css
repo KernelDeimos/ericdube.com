@@ -132,6 +132,10 @@
   font-size: 0.9rem;
 }
 
+.fieldLabel {
+  font-size: 0.9rem;
+}
+
 .field input[type='text'],
 .field textarea {
   font: inherit;
