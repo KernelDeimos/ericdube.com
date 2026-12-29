@@ -29,6 +29,7 @@ const webDemos: Demo[] = [
       'A 2D stick-figure co-op meme shooter — host your own server and fight the meme hordes together. Node.js + HTML5 Canvas.',
     accent: '#ff7a33',
     external: true,
+    media: 'memewars',
   },
   {
     title: 'Craftgate',
