@@ -55,15 +55,20 @@ export default function PageDetail() {
 
   return (
     <>
+      {/* The embedded page carries its own title, so the route shows only a
+          monospace "slugline" — date + the page's URL path — rather than
+          repeating the title (which would double it up). */}
       <Container style={{ paddingTop: '2.5rem' }}>
-        <h1 className={styles.title}>{page.title}</h1>
-        <p className={styles.meta}>
-          {new Date(page.date).toLocaleDateString('en-CA', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })}
-        </p>
+        <h1 className={styles.slugline}>
+          <span className={styles.date}>
+            {new Date(page.date).toLocaleDateString('en-CA', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </span>
+          <span className={styles.path}>/pages/{page.slug}</span>
+        </h1>
       </Container>
       {/* First-party content served from our own public/page-content/<slug>/,
           so a plain same-origin frame — no sandbox (the page fetches its own
