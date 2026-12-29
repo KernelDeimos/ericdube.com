@@ -451,7 +451,9 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
         slump();
         if (!plow.active && averagePile() > PILE_TRIGGER) {
           plow.active = true;
-          plow.dir = Math.random() < 0.5 ? 1 : -1;
+          // Strictly alternate direction each run, so consecutive plows visibly
+          // reverse instead of a random draw that can repeat the same way.
+          plow.dir = plow.dir === 1 ? -1 : 1;
           plow.x = plow.dir > 0 ? -60 : W + 60;
           plow.carry = 0;
           plow.phase = 0;
