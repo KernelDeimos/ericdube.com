@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Container from '~/components/Container';
 import { siteTitleFrom, type SiteMetaMatch } from '~/lib/website';
 import { seoMeta } from '~/lib/seo';
@@ -8,6 +9,8 @@ type Demo = {
   blurb: string;
   accent: string;
   external?: boolean;
+  /** Preview slug under /demos/preview/ (<slug>.webm/.mp4/.jpg), if captured. */
+  media?: string;
 };
 
 const webDemos: Demo[] = [
@@ -17,6 +20,7 @@ const webDemos: Demo[] = [
     blurb:
       'Four species of particle and a random matrix of attraction and repulsion rules. Nobody codes the shapes — cells, chains and orbiting clusters just fall out of the arithmetic.',
     accent: '#44ff88',
+    media: 'particle-life',
   },
   {
     title: 'Meme Wars',
@@ -41,24 +45,28 @@ const pythonDemos: Demo[] = [
     file: '/demos/murmuration.html',
     blurb: 'A flock of boids — separation, alignment, cohesion — as a shifting ribbon of colour.',
     accent: '#57a1e5',
+    media: 'murmuration',
   },
   {
     title: 'Strange',
     file: '/demos/strange.html',
     blurb: 'The Lorenz attractor: a rotating, time-coloured trail of a chaotic system.',
     accent: '#c084fc',
+    media: 'strange',
   },
   {
     title: 'Sprout',
     file: '/demos/sprout.html',
     blurb: 'L-systems grown with turtle graphics — fractal plant, dragon curve, Koch, Sierpinski.',
     accent: '#4ade80',
+    media: 'sprout',
   },
   {
     title: 'Vitalis',
     file: '/demos/vitalis.html',
     blurb: "Conway's Game of Life with a pattern library — Gosper gun, acorn, gliders — age-coloured.",
     accent: '#22d3ee',
+    media: 'vitalis',
   },
 ];
 
@@ -86,6 +94,45 @@ const gridStyle = {
   gap: '1.5rem',
 } as const;
 
+// A short looping preview that plays only while on screen (and only if motion
+// is allowed — otherwise it stays on its poster frame). preload="none" + the
+// IntersectionObserver keep a page full of these cheap.
+function DemoPreview({ slug }: { slug: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div style={{ aspectRatio: '16 / 9', background: '#0b0b10', overflow: 'hidden' }}>
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={`/demos/preview/${slug}.jpg`}
+        style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+      >
+        <source src={`/demos/preview/${slug}.webm`} type="video/webm" />
+        <source src={`/demos/preview/${slug}.mp4`} type="video/mp4" />
+      </video>
+    </div>
+  );
+}
+
 function DemoCard({ demo }: { demo: Demo }) {
   const external = demo.external ? { target: '_blank', rel: 'noreferrer' } : {};
   return (
@@ -104,6 +151,7 @@ function DemoCard({ demo }: { demo: Demo }) {
           height: '100%',
         }}
       >
+        {demo.media && <DemoPreview slug={demo.media} />}
         <div style={{ height: '6px', background: demo.accent }} />
         <div style={{ padding: '1.1rem 1.25rem' }}>
           <h3 style={{ margin: '0 0 0.5rem', fontSize: '1.25rem' }}>{demo.title}</h3>
