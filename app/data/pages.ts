@@ -27,6 +27,9 @@ export type Page = {
    *  can't report a content height to auto-size. Omit for normal articles,
    *  which auto-grow to fit via the embed's height postMessage. */
   height?: string;
+  /** Path (under public/) to this page's social-share image (og:image /
+   *  twitter card). Absolute-ised with the request origin by the route. */
+  ogImage?: string;
 };
 
 export const PAGES: Page[] = [
@@ -39,6 +42,7 @@ export const PAGES: Page[] = [
     tags: ['geometry', 'interactive', 'toy'],
     contentPath: '/page-content/behold-a-square/',
     projects: ['erguil'],
+    ogImage: '/page-content/behold-a-square/square.jpeg',
   },
   {
     slug: 'hot-wheels-detail',
@@ -49,6 +53,7 @@ export const PAGES: Page[] = [
     tags: ['investigation', 'debunk', 'toys'],
     contentPath: '/page-content/hot-wheels-detail/',
     projects: ['erguil'],
+    ogImage: '/og/hot-wheels-detail.png',
   },
 ];
 

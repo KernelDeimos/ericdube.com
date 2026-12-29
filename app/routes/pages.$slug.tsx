@@ -7,7 +7,7 @@ import CommentEditor from '~/components/CommentEditor';
 import { pageBySlug, otherPages } from '~/data/pages';
 import { projectsBySlugs } from '~/data/projects';
 import { siteTitleFrom } from '~/lib/website';
-import { seoMeta } from '~/lib/seo';
+import { seoMeta, originFrom } from '~/lib/seo';
 import { listApproved, addComment, hashIp } from '~/lib/comments.server';
 import { renderComment } from '~/lib/markdown.server';
 import { MAX_BODY_CHARS, MAX_AUTHOR_CHARS } from '~/lib/comments';
@@ -70,6 +70,8 @@ export function meta({ data: d, matches, location }: Route.MetaArgs) {
     title: `${d.page.title} — ${siteTitleFrom(matches)}`,
     description: d.page.blurb,
     type: 'article',
+    // Absolute URL for the social-share image (og:image / twitter card).
+    image: d.page.ogImage ? `${originFrom(matches)}${d.page.ogImage}` : undefined,
   });
 }
 
