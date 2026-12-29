@@ -24,7 +24,6 @@ const webDemos: Demo[] = [
     accent: '#e5484d',
     external: true,
     media: 'onlineholidaycard',
-    still: true,
   },
   {
     title: 'Particle Life',
