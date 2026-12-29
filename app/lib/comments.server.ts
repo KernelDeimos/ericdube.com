@@ -10,7 +10,9 @@
 // moderator approves it, so uploaded images are never served to the public
 // before a human has looked at them.
 
-import Database from 'better-sqlite3';
+// Node's built-in SQLite (node:sqlite, Node 22.5+) — no native dependency, so
+// deploys never touch node-gyp/Python. API mirrors better-sqlite3's sync shape.
+import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, existsSync, readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes, createHash } from 'node:crypto';
@@ -33,13 +35,13 @@ const IMAGE_TYPES: Record<string, { ext: string; magic: (b: Buffer) => boolean }
   },
 };
 
-let _db: Database.Database | null = null;
-function db(): Database.Database {
+let _db: DatabaseSync | null = null;
+function db(): DatabaseSync {
   if (_db) return _db;
   mkdirSync(DATA_DIR, { recursive: true });
   mkdirSync(UPLOAD_DIR, { recursive: true });
-  const d = new Database(DB_PATH);
-  d.pragma('journal_mode = WAL');
+  const d = new DatabaseSync(DB_PATH);
+  d.exec('PRAGMA journal_mode = WAL');
   d.exec(`
     CREATE TABLE IF NOT EXISTS comments (
       id INTEGER PRIMARY KEY AUTOINCREMENT,

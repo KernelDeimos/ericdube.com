@@ -6,9 +6,9 @@
 //   node scripts/moderate-comments.mjs approve <id>    # publish one
 //   node scripts/moderate-comments.mjs reject  <id>    # delete one (+ its image)
 //
-// Operates directly on data/comments.db, so it needs the better-sqlite3 the app
-// already depends on.
-import Database from 'better-sqlite3';
+// Operates directly on data/comments.db via Node's built-in SQLite (Node 22.5+),
+// so it needs no dependency. Run with the same node the app uses.
+import { DatabaseSync } from 'node:sqlite';
 import { existsSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -20,7 +20,7 @@ if (!existsSync(DB_PATH)) {
   console.error(`No DB at ${DB_PATH}. Run this from the project root.`);
   process.exit(1);
 }
-const db = new Database(DB_PATH);
+const db = new DatabaseSync(DB_PATH);
 const [cmd, idArg] = process.argv.slice(2);
 
 function list() {
