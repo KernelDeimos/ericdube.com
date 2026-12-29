@@ -390,10 +390,15 @@ function SnowCanvas({ settingsRef }: { settingsRef: React.MutableRefObject<Holid
         ctx.fillStyle = 'rgba(244, 248, 255, 0.95)';
         ctx.fill();
       }
+      // Ride on top of the snow surface rather than sitting buried at ground
+      // level: sample the pile at the blade and just ahead of it (the uncleared
+      // side) and sit the tractor on whichever is higher, so it climbs the heap
+      // it's pushing and rides down the cleared side behind it.
+      const surfaceY = groundY - Math.max(pileAt(x), pileAt(x + plow.dir * 14));
       // A bumpy ride: bob up and down and rock slightly while driving.
       const bob = Math.sin(plow.phase * 34) * 1.8 + (Math.random() - 0.5) * 1.3;
       const rock = Math.sin(plow.phase * 34) * 0.035;
-      ctx.translate(x, groundY - 6 + bob);
+      ctx.translate(x, surfaceY - 6 + bob);
       ctx.rotate(rock);
       // 🚜 faces left by default, so flip it to face the way it's travelling.
       if (plow.dir > 0) ctx.scale(-1, 1);
